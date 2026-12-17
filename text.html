@@ -23,7 +23,7 @@
         .container {
             background-color: #ffffff;
             width: 100%;
-            max-width: 500px;
+            max-width: 520px;
             padding: 30px;
             border-radius: 15px;
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
@@ -63,14 +63,12 @@
             opacity: 0.85;
         }
 
-        /* 結果顯示區 */
         #result-box {
             display: none;
             margin-top: 25px;
             text-align: left;
         }
 
-        /* 模擬 PANTONE 色票卡片的外觀 */
         .pantone-card {
             border: 1px solid #e0e0e0;
             background: #fff;
@@ -103,6 +101,22 @@
             margin-top: 2px;
         }
 
+        .flower-box {
+            background-color: #f9fbfd;
+            border-left: 4px solid #2c3e50;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin: 14px 0;
+            line-height: 1.75;
+        }
+
+        .flower-desc {
+            font-size: 14px;
+            color: #555;
+            margin-top: 8px;
+            white-space: pre-line;
+        }
+
         .info-list {
             line-height: 1.8;
             padding: 0 5px;
@@ -123,10 +137,9 @@
     <!-- 2. HTML 結構區 -->
     <div class="container">
         <h1>命定小物生成鋪</h1>
-        <p>選擇您的出生日期，查看專屬色票與幸運建議：</p>
+        <p>選擇您的出生日期，查看專屬色票、生日花與幸運建議：</p>
 
         <div class="input-group">
-            <!-- 月份選單 -->
             <select id="month-select" onchange="updateDays()">
                 <option value="1">1 月</option>
                 <option value="2">2 月</option>
@@ -142,17 +155,14 @@
                 <option value="12">12 月</option>
             </select>
 
-            <!-- 日期選單 -->
             <select id="day-select"></select>
 
             <button onclick="showFortune()">查看色票</button>
         </div>
 
-        <!-- 結果顯示區 -->
         <div id="result-box">
             <h2 id="res-title" style="font-size: 18px; margin-top: 0; text-align: center;"></h2>
             
-            <!-- PANTONE 色票卡 -->
             <div class="pantone-card">
                 <div id="pantone-swatch" class="pantone-swatch"></div>
                 <div class="pantone-label">
@@ -162,20 +172,23 @@
                 </div>
             </div>
 
-            <!-- 其他幸運資訊 -->
+            <div class="flower-box" id="flower-box">
+                <p style="margin: 0;"><strong>生日花：</strong><span id="res-flower"></span></p>
+                <p style="margin: 4px 0 0 0;"><strong>花語：</strong><span id="res-flower-meaning"></span></p>
+                <p class="flower-desc" id="res-flower-desc"></p>
+            </div>
+
             <div class="info-list">
                 <p><strong>幸運物：</strong><span id="res-item"></span></p>
-                <p><strong>生日花：</strong><span id="res-flower"></span></p>
                 <p><strong>適合穿搭：</strong><span id="res-outfit"></span></p>
             </div>
         </div>
 
-        <!-- 最下面的規則說明 -->
         <div class="rules-box">
             <strong>📖 測驗規則說明：</strong>
             <ol>
                 <li>請在上方下拉選單依序選擇「月份」與「日期」。</li>
-                <li>點擊「查看色票」後，系統會依據 366 天色彩光譜演算法，生成該日專屬的 PANTONE 風格色票、花語與穿搭建議。</li>
+                <li>點擊「查看色票」後，系統會依據 366 天色彩光譜演算法，生成該日專屬的 PANTONE 風格色票、生日花語與穿搭建議。</li>
                 <li>註：本頁面色票名稱與編號為模擬 PANTONE 系統之趣味生成結果，僅供娛樂與穿搭靈感參考。</li>
             </ol>
         </div>
@@ -184,18 +197,115 @@
     <!-- 3. JavaScript 互動區 -->
     <script>
         const monthConfig = {
-            1:  { days: 31, baseHue: 0,   tone: "冬日緋紅", flower: "康乃馨" },
-            2:  { days: 29, baseHue: 330, tone: "靜謐玫瑰", flower: "紫羅蘭" },
-            3:  { days: 31, baseHue: 280, tone: "薄霧紫丁", flower: "水仙花" },
-            4:  { days: 30, baseHue: 210, tone: "春日晴藍", flower: "雛菊" },
-            5:  { days: 31, baseHue: 185, tone: "澄澈湖水", flower: "鈴蘭" },
-            6:  { days: 30, baseHue: 150, tone: "鼠尾草綠", flower: "玫瑰" },
-            7:  { days: 31, baseHue: 120, tone: "盛夏青翠", flower: "飛燕草" },
-            8:  { days: 31, baseHue: 55,  tone: "日光琥珀", flower: "劍蘭" },
-            9:  { days: 30, baseHue: 35,  tone: "秋日暖杏", flower: "翠菊" },
-            10: { days: 31, baseHue: 20,  tone: "焦糖陶土", flower: "萬壽菊" },
-            11: { days: 30, baseHue: 240, tone: "深邃午夜", flower: "菊花" },
-            12: { days: 31, baseHue: 170, tone: "冷冽松綠", flower: "冬青" }
+            1:  { days: 31, baseHue: 0,   tone: "冬日緋紅" },
+            2:  { days: 29, baseHue: 330, tone: "靜謐玫瑰" },
+            3:  { days: 31, baseHue: 280, tone: "薄霧紫丁" },
+            4:  { days: 30, baseHue: 210, tone: "春日晴藍" },
+            5:  { days: 31, baseHue: 185, tone: "澄澈湖水" },
+            6:  { days: 30, baseHue: 150, tone: "鼠尾草綠" },
+            7:  { days: 31, baseHue: 120, tone: "盛夏青翠" },
+            8:  { days: 31, baseHue: 55,  tone: "日光琥珀" },
+            9:  { days: 30, baseHue: 35,  tone: "秋日暖杏" },
+            10: { days: 31, baseHue: 20,  tone: "焦糖陶土" },
+            11: { days: 30, baseHue: 240, tone: "深邃午夜" },
+            12: { days: 31, baseHue: 170, tone: "冷冽松綠" }
+        };
+
+        // (1) 精確日期的生日花原文資料庫（優先使用這裡的資料）
+        const flowerData = {
+            "1-1": { name: "繡球花（Laurustinus）", meaning: "希望（Hope）", desc: "原產在地中海的繡球花，一向以在嚴冬開花的常綠樹而聞名於世。寒冬時，乍見粉紅色的花蕾和白色的花朵，似乎在告訴人們春天的腳步近了。因此繡球花的花語就是－希望。\n受到這滿花祝福而生的人，極富忍耐力和包容力。他會帶給許多人希望，自己的人生也非常的豐富。" },
+            "1-2": { name: "野濫縷菊（Groundsel）", meaning: "睿智（Wisdom）", desc: "野濫縷菊的拉丁語是，色內希歐。是從表示老人的－色內克－這個字產生的。也就是象徵飽經人生歷練而來的智慧與睿智。因此野濫縷菊的花語是－睿智。\n受到這種花祝福而誕生的人，具備了深謀遠慮的成熟魅力。只不過面臨愛情時會稍微畏縮不前，偶爾也該積極一下才是。" },
+            "1-3": { name: "波斯鳶尾花（Persian Fleur de Lys）", meaning: "華麗（Gorgeous）", desc: "波斯鳶尾花的花色有：白、黃、綠、藍等顏色，真是多彩多姿。遠征波斯的古希臘人，一看到這種花，腦海中便浮現出虹之女神－愛麗斯。因此它的花語就是－華麗。\n凡是出生在這一天的人多才多藝，具備了閃亮輝煌的個性。不過也有見異思遷的傾向，要特別注意哦!" },
+            "1-4": { name: "榛（Hazel）", meaning: "和解（Settlement）", desc: "當初亞當和夏娃被趕出伊甸園時，神可憐他們兩個人。說如果可以創造出新生命的話，將賜予榛杖。這象徵神和人之間的和解。因此榛的花語是－和解。\n凡是受到這種花祝福而誕生的人，知性而且冷靜，最適合擔任仲裁的角色。不過，有時太過冷靜，很難墜入情網，所以必須懂得適時的捨棄冷靜。" },
+            "1-5": { name: "熊掌花（Bearsfoot）", meaning: "繁榮（Prosperity）", desc: "熊掌花是一種不同凡響的花，因為它把種子藏在身體裡，直到冬眠的季節才繁殖。也因此，熊掌花的花語是－繁榮。\n受到這種花祝福而生的人，處處充滿母性。也就是所謂的賢妻良母型的，多半戀愛後會直接結婚，婚後子女聽話，家庭幸福。" },
+            "1-6": { name: "螺旋蘚苔（Screw Moss）", meaning: "靜謐（Peace）", desc: "螺旋蘚苔屬於蘚苔類，專門在別的植物不會來打擾的地方，編織自己的綠色或茶色絨毯。有時，也會把民房的屋頂鋪得很漂亮，是非常保守而且客氣的植物。因此它的花語是－靜謐。\n受到這種花祝福的人，性格頗為保守。不過雖然保守，卻又有一股說不出來的神秘感。相信偷偷愛慕你這樣的人應該不少哦！" },
+            "1-7": { name: "葡萄牙月桂（Protugal Laurel）", meaning: "勤勉（Industry）", desc: "綻放出美麗、乳白色房狀花朵的葡萄牙月桂，經常用在西洋式庭園的造景，或一般家庭的圍籬。對英國人來說是象徵勞動者的植物，所以它的花語就是－勤勉。\n受到葡萄牙月桂祝福而生的人，屬於勤勉的努力型。勤勤懇懇的努力，最後終會是成大功的典型。在愛情方面，一心一意的追求，也是最大的武器哦。" },
+            "1-8": { name: "黃百里香（Yellow Thymelaea）", meaning: "輕快（Cheerfulness）", desc: "你看小小的黃花成群綻放，樹枝和葉片上的白色細毛隨風搖曳，多麼輕快呀！令人感受到一股無比的輕鬆自在。因此黃百里花的花語是－輕快。\n凡是受到這種花的祝福而生的人才氣洋溢，他輕快的言行舉止，不知迷死了多少人呢？但由於有時顯得太過於奔放，令人不敢恭維，所以在心愛的人面前，要稍微控制點哦。" },
+            "1-9": { name: "月桂（Common Laurel）", meaning: "蠱惑（Charm）", desc: "從月桂的葉片中可提煉出櫻桃．月桂水，這是一種可以供香水或糕點使用的香料。不過這種香精是有毒的，大量使用的話會有危險。月桂花是一種既有魅力又恐怖的植物，所以它的花語就是－蠱惑。\n受到這種花祝福而生的人，具備了明豔、奔放、危險的魅力，也許一生會有許多戀愛故事哦。" },
+            "1-10": { name: "荊豆花（Golden Gorse）", meaning: "豐饒（Fertility）", desc: "一般的植物只在特定的季節裡開花。可是荊豆花卻一年到頭都盛開著金黃色的花朵，因此它的花語是－豐饒。\n受到荊豆花祝福而生的人，感情豐富、表情豐富、外表也豐富，並帶給周圍的人快樂。由於充滿母愛，結婚的話大概會受丈夫和子女的戀慕，過著幸福美滿的家庭生活。" },
+            "1-11": { name: "螺旋蘚苔（Screw Moss）", meaning: "安樂（Feel at Ease）", desc: "在歐洲洋灰牆鋪草鋪瓦的屋頂上，長滿了整片螺旋蘚苔的景色毫不稀奇。而被綠意所覆蓋的生活，充滿安樂的氣氛，因此螺旋蘚苔的花語就是－安樂。\n凡是受到這種花祝福而生的人性格穩重，會讓所接觸的人有安全感。結婚的話也多半是能受子女丈夫喜愛的好媽媽好太太。" },
+            "1-12": { name: "葫蘆花（Hygrometic Moss）", meaning: "純潔（Purity）", desc: "葫蘆花被供奉給因為拒絕向異教的神祭拜而遭處刑的聖亞－爾加迪斯，所以葫蘆花的花語是－純潔。\n受到這種花祝福而生的人，會一心無悔的追求自己所相信的事。談起戀愛也是癡情的純情派，他會終其一生的愛著她，所以選擇戀愛對象時得特別謹慎才行。" },
+            "1-13": { name: "西洋紅豆杉（European Yew）", meaning: "高雅（Refined）", desc: "把我埋葬在這支箭掉落的地方吧！箭就掉落在西洋紅豆杉的根部，羅賓漢也就是在這地方永遠的安眠。因此西洋紅豆杉的花語就是－高雅。就好比繼承了羅賓漢高潔的志氣一般。\n受到這種花祝福而生的人，孤芳自賞不易親近。如果不稍微放下身段的話，說不定連情人也會離你而去哦。" },
+            "1-14": { name: "無子草莓（Barren Strawberry）", meaning: "虛偽（Falsehood）", desc: "無子草莓的外表雖然很像野草莓，但是果實既堅硬又不甜，根本不適合食用，因此它的花語是－虛偽。\n凡是受到這種花祝福而生的人，多少會有以言詞或外表來掩飾自己的傾向。不過這也是因為寂寞的緣故，只要不倍受矚目，不被人包圍，他的內心便會不安，如果能遇到自己衷心喜歡的人，不妨褪去虛偽的外衣吧！" },
+            "1-15": { name: "常春藤（Common Ivy）", meaning: "貞節（Chastity）", desc: "開黃綠色花朵的長春藤，蔓生於全歐洲及北亞。它全長可以達三十公尺，而且緊緊的纏繞著牆壁、樹幹。由於這種個性，所以常春藤的花語是－貞節。\n凡是這一天誕生的人，從來不會背叛別人。如果遇到一位不會辜負你一片誠心的戀人，他大概可以與你共築一個溫暖、理想的家庭吧！" },
+            "1-16": { name: "紅色野蕁麻花（Red Dead Nettle）", meaning: "獻身（Devotion）", desc: "紅色野蕁麻花一到開花期，那紅紅的小花總是吸引成群的蜜蜂來採花。同時本身又是珍貴的藥材，由於具備了多重功能，因此它的花語就是－獻身。\n凡是受到這種花祝福而生的人，非常重視家人與朋友，而且受到大家喜愛。不過有時看起來太八面玲瓏，倒像個大眾情人。所以對重要的人要多花點時間陪伴才對。" },
+            "1-17": { name: "銀蓮花（Garden Star Anemone）", meaning: "期待（Expectation）", desc: "銀蓮花的希臘語是風的意思。銀蓮花的高度從十到二十公分左右，是一年生的草本植物。開花時節，可愛的花朵迎風搖擺，就像在引頸期盼著什麼似的，所以它的花語是－期待。\n凡是受到這種花祝福而生的人，浪漫、愛夢想。不過，也得明白現實不是那麼美好哦！" },
+            "1-18": { name: "雛菊（Common Daisy）", meaning: "快活（Cheerful）", desc: "在羅馬神話裡，雛菊是森林中的妖精－貝爾帝絲的化身花。所謂森林的妖精，便是指活力充沛的淘氣鬼，因此雛菊的花語就是－快活。\n受到這種花祝福而誕生的人，可以過著像妖精一樣，明朗、天真快活的人生。只不過有時會被能言善道的人所欺騙，這點必須要認清哦！" },
+            "1-19": { name: "白色野蕁麻花（White Dead Nettle）", meaning: "相愛（Mutual Love）", desc: "英國沙馬歇特地方的人，暱稱白色野蕁麻花為樹蔭下的亞當與夏娃。因此在花瓣的金冠下，有一對宛若亞當和夏娃的黑色和金黃色的雄蕊。所以白色野蕁麻花的花語是－相愛。\n凡是受到這種花祝福而生的人，非常重視人與人的相遇。他相信可以和美好的人相親相愛的度過快樂的人生吧！" },
+            "1-20": { name: "野蕁麻花（Dead Nettle）", meaning: "殘酷（Cruelty）", desc: "野蕁麻花的花是粉紅色的管狀花，最特殊的是它的葉子。雖然外表是可愛的心形卻有刺，一不小心碰觸到，會被刺得哇哇叫。因此野蕁麻花的花語是－殘酷。\n受到這種花祝福而誕生的人，多少帶點殘酷的性格。會給對你有意思，想親近你的人狠狠的一擊。如果這樣維續下去，會無法獲得真愛哦！" },
+            "1-21": { name: "聖誕玫瑰（Christmas Rose）", meaning: "矛盾（Contradiction）", desc: "聖誕玫瑰的花語是－矛盾。自古以來它就是非常珍貴的草藥花，可是，另一方面又含有劇毒，正好符合了矛盾的要素。\n凡是受到這種花祝福而生的人，也具備矛盾的性格。同時擁有孩子氣與成熟的性格，令人捉摸不定。他有同年齡的異性及不上的地方，所以多半會和年紀較大的人戀愛。" },
+            "1-22": { name: "葶藶（Common Whitlow）", meaning: "勇氣（Courage）", desc: "葶藶是被獻給四世紀的殉道者－聖沙拉哥沙的威肯帝斯的花朵。他即使受到嚴刑烤問，仍然鼓勵同伴，一直到殉教身亡。因此葶藶的花語就是－勇氣。\n凡是受到這種花祝福而生的人，具有維護正道的勇氣，並能堅持到底。適合你的戀人，最好是能與你分享全部人生，同時也能支持你的信念的人。" },
+            "1-23": { name: "酸模（Common Sorrel）", meaning: "體貼（Consideration）", desc: "酸模的古名為Rumex 是吸吮的意思。古時候人們在旅途中就以吸吮它的葉子來解渴，因此酸模的花語是－體貼。\n受到這種花祝福而生的人，如果是女性，一定充滿母愛，溫柔又善解人意，就像聖母瑪利亞一般。當然，一旦戀愛也是無悔的付出，讓對方感受到濃濃的情意。" },
+            "1-24": { name: "西洋薇（Royal Fern）", meaning: "瞑想（Meditation）", desc: "西洋薇是生命力很強盛的植物，它長得很緩慢，但是卻活得很長久。好比哲學家一般，仔細品味人生。因此它的花語是－瞑想。\n受到這種花祝福而生的人，性格文靜，經常沉浸在瞑想中。不過一旦打開話匣子，話題就很豐富，經常能打動聽者的心。當你和心愛的人獨處的時候，不要只顧著想自己的心事，卻忽略了對方哦！" },
+            "1-25": { name: "聖誕玫瑰（Christmas Rose）", meaning: "猶豫（Hesitate）", desc: "聖誕玫瑰是一種草藥，但是一旦使用過量，就會變成可怕的毒藥。因此常令使用者感到猶豫不前，所以它的花語就是－猶豫。\n凡是在這一天誕生的人，總喜歡徘徊在小孩子的夢幻世界與大人的理性世界之間，比較缺乏決斷力。奉勸你，一旦遇到心儀的對象，可不能躊躇不決。必須拿出勇氣來，知道嗎？" },
+            "1-26": { name: "款冬（Butterbur）", meaning: "公正（Justice）", desc: "許許多多帶粉紅的紫色小花從款冬的莖的末端開出，不過由於葉子非常巨大，常被用來當雨傘或遮陽的工具。因此款冬的花語是－公正。\n凡是受到這種花祝福而生的人，愛好公正與正義，最適合當紛爭與運動競技等的裁判員。由於確實遵守自己的判斷基準，所以希望你在選擇戀人時，也能發揮這項能力。" },
+            "1-27": { name: "地苔（Earth Moss）", meaning: "母性（Motherhood）", desc: "英國地衣類的代表植物是地苔，無論在耕地原野甚至荒地上，它都很茂盛的生長著。覆蓋著地面，就像溫暖的擁抱著大地的母親一般。因此地苔的花語是－母性。\n凡是受到這種花祝福而生的人，溫和親切，富有包容力，他的溫暖也足以抓住戀人的心。不過也常被有戀母情節傾向的異性看上，這點要特別注意哦！" },
+            "1-28": { name: "雛菊（Common Daisy）", meaning: "純情（Purity）", desc: "自古以來，雛菊就被用來占卜戀情。藉著一片一片剝下來的花瓣，在心中默念，愛我，不愛我。直到最後一片花瓣，即代表愛人的心意。因此它的花語就是－純情。\n凡是受到這種花祝福而誕生的人，一生保有如少女般天真純情的心。戀愛也大概會既純情無瑕，又美好無比吧！" },
+            "1-29": { name: "西洋薇（Royal Fern）", meaning: "威嚴（Dignity）", desc: "西洋薇是羊齒類中個頭最高，最好看的一種。而且是羊齒類中屬於隱花植物的罕見品種。用肉眼可以看到花開的情形，所以又被稱為會開美麗花的薇。它的花語是－威嚴。\n受到這種花祝福而生的人，總是從容不迫不慌不忙。只不過有時會給情人壓迫感，必要時應該撒撒嬌才好。" }
+            // 你隨時可以繼續在這裡補上其他特定日期的原文！
+        };
+
+        // (2) 12 個月份的完整生日花庫（若上面沒有指定到特定日子，會自動從這裡挑選）
+        const monthlyFlowers = {
+            1: [
+                { name: "雪花蓮（Snowdrop）", meaning: "希望與純潔", desc: "在寒冬融雪之際悄然綻放，象徵即使身處逆境也依然懷抱著春天的希望。" },
+                { name: "鐵筷子（Hellebore）", meaning: "平靜與守護", desc: "冬季裡優雅的耐寒花卉，能為身邊的人帶來安心感與穩定的力量。" }
+            ],
+            2: [
+                { name: "紫羅蘭（Violet）", meaning: "誠實與忠誠", desc: "散發淡雅香氣的紫羅蘭，象徵謙遜、真摯的愛與細膩的守護。\n受到祝福的人性格溫柔，懂得在日常中發現小確幸。" },
+                { name: "杏花（Apricot Blossom）", meaning: "羞澀與盼望", desc: "早春微寒中盛開的杏花，代表著充滿希望的新開始與純真的心意。" },
+                { name: "報春花（Primrose）", meaning: "青春與勇氣", desc: "如同宣告春天的使者，提醒著我們保持熱情、勇敢迎接每一段新旅程。" }
+            ],
+            3: [
+                { name: "水仙花（Daffodil）", meaning: "尊敬與新生", desc: "明亮的黃色花瓣充滿活力，象徵著春日的朝氣與對未來的無限期待。\n出生在這個月份的人往往自帶療癒能量，容易感染周遭的朋友。" },
+                { name: "櫻花（Cherry Blossom）", meaning: "純潔與幸福", desc: "隨風飄落的櫻花瓣，教導我們珍惜當下每一個美好而閃耀的瞬間。" },
+                { name: "風信子（Hyacinth）", meaning: "喜悅與恆心", desc: "色彩繽紛的風信子代表著快樂的心情，以及對夢想堅持不懈的毅力。" }
+            ],
+            4: [
+                { name: "雛菊（Daisy）", meaning: "純真與希望", desc: "小巧可愛的雛菊迎著陽光綻放，代表著赤子之心與樂觀開朗的性格。\n總能在平凡的日子裡，用幽默感與笑容化解難題。" },
+                { name: "香豌豆（Sweet Pea）", meaning: "溫柔的回憶", desc: "如蝴蝶般輕盈的花瓣，散發迷人香氣，象徵優雅與真摯的祝福。" },
+                { name: "鬱金香（Tulip）", meaning: "愛的表白與祝福", desc: "俐落的線條與飽滿的色彩，展現出率真大方又充滿魅力的個性。" }
+            ],
+            5: [
+                { name: "鈴蘭（Lily of the Valley）", meaning: "幸福歸來", desc: "一串串宛如白色風鈴的小花，傳說能為收到它的人帶來純粹的幸福。\n你擁有一種安靜卻迷人的氣質，讓人忍不住想靠近。" },
+                { name: "山楂花（Hawthorn）", meaning: "希望與守護", desc: "潔白繁盛的山楂花，在微風中展現生機盎然的春天活力。" },
+                { name: "康乃馨（Carnation）", meaning: "溫暖與感謝", desc: "層層疊疊的花瓣象徵著細膩且長久的愛，溫柔而堅定。" }
+            ],
+            6: [
+                { name: "玫瑰（Rose）", meaning: "熱情與優雅", desc: "被譽為花中皇后的玫瑰，象徵著自信、浪漫與勇於表達內心的情感。\n你對生活有著獨特的品味，總能散發耀眼的光芒。" },
+                { name: "忍冬（Honeysuckle）", meaning: "奉獻與真愛", desc: "纏繞生長的忍冬花朵清香宜人，代表著長久而深厚的羈絆。" },
+                { name: "薰衣草（Lavender）", meaning: "寧靜與等待", desc: "淡紫色的花海能撫平焦慮，象徵著沉穩內斂的智慧與療癒力。" }
+            ],
+            7: [
+                { name: "飛燕草（Delphinium）", meaning: "自由與輕盈", desc: "如藍天般清澈的飛燕草，象徵著不拘小節的靈魂與開闊的心胸。\n喜歡探索新事物，總能在旅途中發現意想不到的驚喜。" },
+                { name: "睡蓮（Water Lily）", meaning: "純淨與從容", desc: "靜靜浮在水面的睡蓮，無論外界如何喧囂，都能保持內心的平靜與優雅。" },
+                { name: "向日葵（Sunflower）", meaning: "陽光與信念", desc: "永遠朝著太陽微笑的向日葵，代表著樂觀、堅定與滿滿的正能量。" }
+            ],
+            8: [
+                { name: "劍蘭（Gladiolus）", meaning: "堅毅與誠實", desc: "挺拔修長的劍蘭象徵著高尚的節操與不輕易妥協的勇氣。\n面對目標時總是全神貫注，讓人覺得非常可靠。" },
+                { name: "罌粟花（Poppy）", meaning: "想像力與安慰", desc: "如絲綢般薄透的花瓣，象徵著豐富的創造力與浪漫的藝術氣息。" },
+                { name: "茉莉花（Jasmine）", meaning: "親切與純潔", desc: "夏日夜晚裡最迷人的清香，代表著低調而真誠的溫柔魅力。" }
+            ],
+            9: [
+                { name: "翠菊（Aster）", meaning: "智慧與信賴", desc: "如同秋夜星光般綻放的翠菊，象徵著清晰的思緒與值得信賴的品格。\n在朋友需要建議時，你總是最冷靜又貼心的傾聽者。" },
+                { name: "牽牛花（Morning Glory）", meaning: "珍惜與短暫的美好", desc: "隨著晨光展開花瓣，提醒我們把握每個早晨的新鮮感與靈感。" },
+                { name: "桔梗（Balloon Flower）", meaning: "不變的愛與真誠", desc: "典雅的藍紫色花苞，蘊含著深情與內斂的堅強。" }
+            ],
+            10: [
+                { name: "萬壽菊（Marigold）", meaning: "溫暖與創造力", desc: "如秋日暖陽般的金黃色彩，帶來活力、勇氣與源源不絕的好運。\n你的熱情與直率，總能讓身邊的氣氛變得輕鬆愉快。" },
+                { name: "波斯菊（Cosmos）", meaning: "和諧與自由", desc: "在秋風中搖曳的波斯菊，象徵著隨遇而安的豁達與自在。" },
+                { name: "桂花（Osmanthus）", meaning: "芬芳與謙遜", desc: "花朵雖小卻香氣遠播，代表著低調卻無法忽視的內在才華。" }
+            ],
+            11: [
+                { name: "菊花（Chrysanthemum）", meaning: "高潔與喜樂", desc: "在深秋依然傲然盛開的菊花，象徵著不畏寒霜的韌性與從容的氣度。\n懂得在獨處時沉澱自己，擁有成熟迷人的內在世界。" },
+                { name: "山茶花（Camellia）", meaning: "內斂的魅力", desc: "層次分明的花瓣散發著沉穩的優雅，代表著含蓄而深沉的情感。" },
+                { name: "銀杏（Ginkgo）", meaning: "永恆與希望", desc: "金黃色的扇形葉片在秋末閃閃發光，象徵著長久的陪伴與祝福。" }
+            ],
+            12: [
+                { name: "冬青（Holly）", meaning: "祝福與守護", desc: "翠綠的葉片與鮮紅的果實，在冬季裡帶來溫暖的節慶氣息與好運。\n你的存在就像是冬日裡的熱可可，總能帶給人滿滿的安全感。" },
+                { name: "水仙（Paperwhite）", meaning: "純淨與自我肯定", desc: "清新的白色花朵在歲末綻放，象徵著帶著自信迎向全新的一年。" },
+                { name: "聖誕紅（Poinsettia）", meaning: "熱情與成功", desc: "耀眼的紅色苞片點亮了寒冬，代表著充滿活力的行動力與美好的祝願。" }
+            ]
         };
 
         const dayAdjectives = [
@@ -213,7 +323,6 @@
             "連身洋裝搭配小巧斜背包，輕鬆又有亮點。"
         ];
 
-        // 根據選擇的月份，自動產生並更新日期選單
         function updateDays() {
             const month = document.getElementById("month-select").value;
             const daySelect = document.getElementById("day-select");
@@ -249,23 +358,33 @@
         function showFortune() {
             const month = document.getElementById("month-select").value;
             const day = document.getElementById("day-select").value;
-            const config = monthConfig[month];
+            const dateKey = `${month}-${day}`;
             const colorInfo = getUniquePantoneColor(month, day);
+
+            // 優先從 flowerData 找精確日期；若沒有，則從 monthlyFlowers 依日期輪流取出該月份代表花
+            let flowerInfo = flowerData[dateKey];
+            if (!flowerInfo) {
+                const list = monthlyFlowers[month];
+                flowerInfo = list[(day - 1) % list.length];
+            }
 
             document.getElementById("res-title").textContent = `${month} 月 ${day} 日 專屬色彩`;
             document.getElementById("pantone-code").textContent = colorInfo.code;
             document.getElementById("pantone-name").textContent = colorInfo.name;
             document.getElementById("pantone-swatch").style.backgroundColor = colorInfo.hsl;
 
+            document.getElementById("res-flower").textContent = flowerInfo.name;
+            document.getElementById("res-flower-meaning").textContent = flowerInfo.meaning;
+            document.getElementById("res-flower-desc").textContent = flowerInfo.desc;
+            document.getElementById("flower-box").style.borderLeftColor = colorInfo.hsl;
+
             document.getElementById("res-item").textContent = luckyItems[(day - 1) % luckyItems.length];
-            document.getElementById("res-flower").textContent = config.flower;
             document.getElementById("res-outfit").textContent = outfits[(day - 1) % outfits.length];
 
             document.body.style.backgroundColor = colorInfo.hsl.replace(')', ', 0.15)').replace('hsl', 'hsla');
             document.getElementById("result-box").style.display = "block";
         }
 
-        // 確保網頁載入完成後立刻產生日期選單
         window.addEventListener("DOMContentLoaded", updateDays);
     </script>
 </body>
