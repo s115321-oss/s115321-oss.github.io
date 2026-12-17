@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PANTONE 專屬生日色彩指南</title>
+    <title>命定小物生成鋪</title>
 
     <!-- 1. CSS 樣式區 -->
     <style>
@@ -122,7 +122,7 @@
 
     <!-- 2. HTML 結構區 -->
     <div class="container">
-        <h1>🎨 PANTONE 生日色彩指南</h1>
+        <h1>命定小物生成鋪</h1>
         <p>選擇您的出生日期，查看專屬色票與幸運建議：</p>
 
         <div class="input-group">
@@ -173,7 +173,7 @@
         <div class="rules-box">
             <strong>📖 測驗規則說明：</strong>
             <ol>
-                <li>請在上方下拉選單依序選擇「月份」與「日期」（系統會自動對應當月天數）。</li>
+                <li>請在上方下拉選單依序選擇「月份」與「日期」。</li>
                 <li>點擊「查看色票」後，系統會依據 366 天色彩光譜演算法，生成該日專屬的 PANTONE 風格色票、花語與穿搭建議。</li>
                 <li>註：本頁面色票名稱與編號為模擬 PANTONE 系統之趣味生成結果，僅供娛樂與穿搭靈感參考。</li>
             </ol>
@@ -200,90 +200,4 @@
 
         // 日期風格形容詞（讓每天的顏色名稱都不一樣）
         const dayAdjectives = [
-            "柔霧", "晨光", "暮色", "輕盈", "溫潤", "冷萃", "微醺", "沉靜", "明媚", "絲絨",
-            "琥珀", "珍珠", "砂岩", "海鹽", "奶油", "煙燻", "冰霜", "日落", "星塵", "薄荷",
-            "復古", "純粹", "幽微", "暖陽", "清透", "大地", "焦糖", "雲朵", "微風", "寶石", "極光"
-        ];
-
-        const luckyItems = ["銀色細項鍊", "皮革筆記本", "香氛護手霜", "復古腕錶", "帆布托特包", "木質調香水", "珍珠耳環"];
-        const outfits = [
-            "簡約白襯衫搭配牛仔褲，清新又俐落。",
-            "寬鬆針織毛衣與百褶長裙，散發溫柔氣質。",
-            "大地色系風衣搭配短靴，展現知性魅力。",
-            "微正式西裝外套與休閒球鞋，混搭出時尚感。",
-            "連身洋裝搭配小巧斜背包，輕鬆又有亮點。"
-        ];
-
-        // (A) 根據選擇的月份，自動更新「日期」選單的選項
-        function updateDays() {
-            const month = document.getElementById("month-select").value;
-            const daySelect = document.getElementById("day-select");
-            const totalDays = monthConfig[month].days;
-
-            daySelect.innerHTML = ""; // 先清空原本的選項
-            for (let i = 1; i <= totalDays; i++) {
-                let option = document.createElement("option");
-                option.value = i;
-                option.textContent = i + " 日";
-                daySelect.appendChild(option);
-            }
-        }
-
-        // (B) 根據月、日計算獨一無二的 PANTONE 風格顏色
-        function getUniquePantoneColor(month, day) {
-            const m = Number(month);
-            const d = Number(day);
-            const config = monthConfig[m];
-
-            // HSL 色彩計算：
-            // 色相 (Hue)：每月一個基礎色相，並隨著日期微調（0~360）
-            const hue = (config.baseHue + (d * 1.2)) % 360;
-            // 飽和度 (Saturation)：在 40% ~ 70% 之間變化，維持高級的莫蘭迪/PANTONE 質感
-            const saturation = 40 + ((d * 7 + m * 3) % 30);
-            // 亮度 (Lightness)：在 45% ~ 75% 之間變化，避免太刺眼或太暗
-            const lightness = 45 + ((d * 5 + m * 11) % 30);
-
-            const hslColor = `hsl(${Math.round(hue)}, ${saturation}%, ${lightness}%)`;
-
-            // 模擬 PANTONE TCX (紡織棉布版) 編號格式，例如：14-2308 TCX
-            const part1 = 11 + (m % 9); 
-            const part2 = String(1000 + (m * 31 + d * 17) % 8999).padStart(4, '0');
-            const code = `${part1}-${part2} TCX`;
-
-            // 組合出每天不重複的中文色名
-            const name = `${dayAdjectives[d - 1]}${config.tone}`;
-
-            return { hsl: hslColor, code: code, name: name };
-        }
-
-        // (C) 按下按鈕後顯示結果
-        function showFortune() {
-            const month = document.getElementById("month-select").value;
-            const day = document.getElementById("day-select").value;
-            const config = monthConfig[month];
-
-            // 取得當天專屬顏色
-            const colorInfo = getUniquePantoneColor(month, day);
-
-            // 更新文字內容
-            document.getElementById("res-title").textContent = `${month} 月 ${day} 日 專屬色彩`;
-            document.getElementById("pantone-code").textContent = colorInfo.code;
-            document.getElementById("pantone-name").textContent = colorInfo.name;
-            document.getElementById("pantone-swatch").style.backgroundColor = colorInfo.hsl;
-
-            document.getElementById("res-item").textContent = luckyItems[(day - 1) % luckyItems.length];
-            document.getElementById("res-flower").textContent = config.flower;
-            document.getElementById("res-outfit").textContent = outfits[(day - 1) % outfits.length];
-
-            // 讓整個網頁背景也帶有一點點該顏色的淺色氛圍
-            document.body.style.backgroundColor = colorInfo.hsl.replace(')', ', 0.15)').replace('hsl', 'hsla');
-
-            // 顯示結果區塊
-            document.getElementById("result-box").style.display = "block";
-        }
-
-        // 網頁一載入時，先執行一次產生 1 月的日期
-        updateDays();
-    </script>
-</body>
-</html>
+            "柔霧", "晨光", "暮
