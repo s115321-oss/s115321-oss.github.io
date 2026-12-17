@@ -17,7 +17,7 @@
             min-height: 100vh;
             margin: 0;
             padding: 20px;
-            transition: background-color 0.6s ease; /* 讓背景色漸變更柔和 */
+            transition: background-color 0.6s ease;
         }
 
         .container {
@@ -126,7 +126,7 @@
         <p>選擇您的出生日期，查看專屬色票與幸運建議：</p>
 
         <div class="input-group">
-            <!-- 當月份改變時，會觸發 updateDays() 自動更新日期選單 -->
+            <!-- 月份選單 -->
             <select id="month-select" onchange="updateDays()">
                 <option value="1">1 月</option>
                 <option value="2">2 月</option>
@@ -142,6 +142,7 @@
                 <option value="12">12 月</option>
             </select>
 
+            <!-- 日期選單 -->
             <select id="day-select"></select>
 
             <button onclick="showFortune()">查看色票</button>
@@ -182,7 +183,6 @@
 
     <!-- 3. JavaScript 互動區 -->
     <script>
-        // 每個月份的基礎設定（包含該月天數、起始色相 Hue、主題詞與生日花）
         const monthConfig = {
             1:  { days: 31, baseHue: 0,   tone: "冬日緋紅", flower: "康乃馨" },
             2:  { days: 29, baseHue: 330, tone: "靜謐玫瑰", flower: "紫羅蘭" },
@@ -198,6 +198,75 @@
             12: { days: 31, baseHue: 170, tone: "冷冽松綠", flower: "冬青" }
         };
 
-        // 日期風格形容詞（讓每天的顏色名稱都不一樣）
         const dayAdjectives = [
-            "柔霧", "晨光", "暮
+            "柔霧", "晨光", "暮色", "輕盈", "溫潤", "冷萃", "微醺", "沉靜", "明媚", "絲絨",
+            "琥珀", "珍珠", "砂岩", "海鹽", "奶油", "煙燻", "冰霜", "日落", "星塵", "薄荷",
+            "復古", "純粹", "幽微", "暖陽", "清透", "大地", "焦糖", "雲朵", "微風", "寶石", "極光"
+        ];
+
+        const luckyItems = ["銀色細項鍊", "皮革筆記本", "香氛護手霜", "復古腕錶", "帆布托特包", "木質調香水", "珍珠耳環"];
+        const outfits = [
+            "簡約白襯衫搭配牛仔褲，清新又俐落。",
+            "寬鬆針織毛衣與百褶長裙，散發溫柔氣質。",
+            "大地色系風衣搭配短靴，展現知性魅力。",
+            "微正式西裝外套與休閒球鞋，混搭出時尚感。",
+            "連身洋裝搭配小巧斜背包，輕鬆又有亮點。"
+        ];
+
+        // 根據選擇的月份，自動產生並更新日期選單
+        function updateDays() {
+            const month = document.getElementById("month-select").value;
+            const daySelect = document.getElementById("day-select");
+            const totalDays = monthConfig[month].days;
+
+            daySelect.innerHTML = "";
+            for (let i = 1; i <= totalDays; i++) {
+                let option = document.createElement("option");
+                option.value = i;
+                option.textContent = i + " 日";
+                daySelect.appendChild(option);
+            }
+        }
+
+        function getUniquePantoneColor(month, day) {
+            const m = Number(month);
+            const d = Number(day);
+            const config = monthConfig[m];
+
+            const hue = (config.baseHue + (d * 1.2)) % 360;
+            const saturation = 40 + ((d * 7 + m * 3) % 30);
+            const lightness = 45 + ((d * 5 + m * 11) % 30);
+
+            const hslColor = `hsl(${Math.round(hue)}, ${saturation}%, ${lightness}%)`;
+            const part1 = 11 + (m % 9); 
+            const part2 = String(1000 + (m * 31 + d * 17) % 8999).padStart(4, '0');
+            const code = `${part1}-${part2} TCX`;
+            const name = `${dayAdjectives[d - 1]}${config.tone}`;
+
+            return { hsl: hslColor, code: code, name: name };
+        }
+
+        function showFortune() {
+            const month = document.getElementById("month-select").value;
+            const day = document.getElementById("day-select").value;
+            const config = monthConfig[month];
+            const colorInfo = getUniquePantoneColor(month, day);
+
+            document.getElementById("res-title").textContent = `${month} 月 ${day} 日 專屬色彩`;
+            document.getElementById("pantone-code").textContent = colorInfo.code;
+            document.getElementById("pantone-name").textContent = colorInfo.name;
+            document.getElementById("pantone-swatch").style.backgroundColor = colorInfo.hsl;
+
+            document.getElementById("res-item").textContent = luckyItems[(day - 1) % luckyItems.length];
+            document.getElementById("res-flower").textContent = config.flower;
+            document.getElementById("res-outfit").textContent = outfits[(day - 1) % outfits.length];
+
+            document.body.style.backgroundColor = colorInfo.hsl.replace(')', ', 0.15)').replace('hsl', 'hsla');
+            document.getElementById("result-box").style.display = "block";
+        }
+
+        // 確保網頁載入完成後立刻產生日期選單
+        window.addEventListener("DOMContentLoaded", updateDays);
+    </script>
+</body>
+</html>
