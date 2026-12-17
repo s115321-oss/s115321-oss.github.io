@@ -1,1 +1,217 @@
-hello world
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>專屬生日幸運指南</title>
+
+    <!-- 1. CSS 樣式區：負責網頁的外觀與排版 -->
+    <style>
+        /* 設定整個網頁的背景與字體 */
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* 中間主要白色卡片區塊 */
+        .container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* 下拉選單與按鈕的區域 */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        select {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin: 0 5px;
+        }
+
+        button {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #357abd;
+        }
+
+        /* 結果顯示區塊（預設先隱藏，按下按鈕才出現） */
+        #result-box {
+            display: none; 
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f9fbfd;
+            border-radius: 10px;
+            border-left: 5px solid #4a90e2;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        /* 顏色小圓點 */
+        .color-dot {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            vertical-align: middle;
+            margin-right: 5px;
+            border: 1px solid #ddd;
+        }
+
+        /* 最下面的規則說明區 */
+        .rules-box {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px dashed #ccc;
+            font-size: 13px;
+            color: #777;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 2. HTML 結構區：負責網頁的內容骨架 -->
+    <div class="container">
+        <h1>✨ 專屬生日幸運指南</h1>
+        <p>請選擇您的出生月份與日期：</p>
+
+        <div class="input-group">
+            <!-- 月份選單 -->
+            <select id="month-select">
+                <option value="1">1 月</option>
+                <option value="2">2 月</option>
+                <option value="3">3 月</option>
+                <option value="4">4 月</option>
+                <option value="5">5 月</option>
+                <option value="6">6 月</option>
+                <option value="7">7 月</option>
+                <option value="8">8 月</option>
+                <option value="9">9 月</option>
+                <option value="10">10 月</option>
+                <option value="11">11 月</option>
+                <option value="12">12 月</option>
+            </select>
+
+            <!-- 日期選單（選項會由 JavaScript 自動產生） -->
+            <select id="day-select"></select>
+
+            <!-- 查詢按鈕 -->
+            <button onclick="showFortune()">查看結果</button>
+        </div>
+
+        <!-- 顯示結果的地方 -->
+        <div id="result-box">
+            <h2 id="res-title" style="font-size: 18px; margin-top: 0;"></h2>
+            <p><strong>幸運色：</strong><span id="res-color-dot" class="color-dot"></span><span id="res-color"></span></p>
+            <p><strong>幸運物：</strong><span id="res-item"></span></p>
+            <p><strong>生日花：</strong><span id="res-flower"></span></p>
+            <p><strong>適合穿搭：</strong><span id="res-outfit"></span></p>
+        </div>
+
+        <!-- 最下面的規則說明 -->
+        <div class="rules-box">
+            <strong>📖 測驗規則說明：</strong>
+            <ol>
+                <li>請在上方下拉選單依序選擇「月份」與「日期」。</li>
+                <li>點擊「查看結果」按鈕，系統將依據您的生日推算專屬幸運資訊。</li>
+                <li>本網頁為簡易趣味測驗，月份決定主色系與花語，日期則對應穿搭與幸運物，結果僅供娛樂參考！</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. JavaScript 互動區：負責邏輯計算與畫面更新 -->
+    <script>
+        // (A) 自動產生 1 到 31 號的日期選項
+        const daySelect = document.getElementById("day-select");
+        for (let i = 1; i <= 31; i++) {
+            let option = document.createElement("option");
+            option.value = i;
+            option.textContent = i + " 日";
+            daySelect.appendChild(option);
+        }
+
+        // (B) 準備資料庫：12 個月份的幸運色與生日花
+        const monthData = {
+            1: { color: "石榴紅", hex: "#a93226", flower: "康乃馨" },
+            2: { color: "紫羅蘭色", hex: "#7d3c98", flower: "紫羅蘭" },
+            3: { color: "海藍寶色", hex: "#48c9b0", flower: "水仙花" },
+            4: { color: "鑽石白", hex: "#ecf0f1", flower: "雛菊" },
+            5: { color: "祖母綠", hex: "#27ae60", flower: "鈴蘭" },
+            6: { color: "珍珠粉", hex: "#f5b7b1", flower: "玫瑰" },
+            7: { color: "紅寶石", hex: "#e74c3c", flower: "飛燕草" },
+            8: { color: "橄欖綠", hex: "#82e0aa", flower: "劍蘭" },
+            9: { color: "藍寶石", hex: "#2980b9", flower: "翠菊" },
+            10: { color: "蛋白石橙", hex: "#f39c12", flower: "萬壽菊" },
+            11: { color: "黃玉金", hex: "#f1c40f", flower: "菊花" },
+            12: { color: "土耳其藍", hex: "#1abc9c", flower: "冬青" }
+        };
+
+        // 準備資料庫：不同日期對應的幸運物與穿搭
+        const luckyItems = ["銀色細項鍊", "皮革筆記本", "香氛護手霜", "復古腕錶", "帆布托特包", "木質調香水", "珍珠耳環"];
+        const outfits = [
+            "簡約白襯衫搭配牛仔褲，清新又俐落。",
+            "寬鬆針織毛衣與百褶長裙，散發溫柔氣質。",
+            "大地色系風衣搭配短靴，展現知性魅力。",
+            "微正式西裝外套與休閒球鞋，混搭出時尚感。",
+            "連身洋裝搭配小巧斜背包，輕鬆又有亮點。"
+        ];
+
+        // (C) 按下按鈕後執行的函式
+        function showFortune() {
+            // 1. 取得使用者選到的月份與日期
+            const month = document.getElementById("month-select").value;
+            const day = document.getElementById("day-select").value;
+
+            // 2. 從資料庫取出對應的資料
+            const mInfo = monthData[month];
+            // 利用餘數 (%) 讓 1~31 號都能輪流對應到陣列裡的項目，不會出錯
+            const item = luckyItems[(day - 1) % luckyItems.length];
+            const outfit = outfits[(day - 1) % outfits.length];
+
+            // 3. 把資料填進 HTML 網頁的對應位置
+            document.getElementById("res-title").textContent = `🎉 ${month} 月 ${day} 日的專屬建議`;
+            document.getElementById("res-color").textContent = mInfo.color;
+            document.getElementById("res-color-dot").style.backgroundColor = mInfo.hex;
+            document.getElementById("res-item").textContent = item;
+            document.getElementById("res-flower").textContent = mInfo.flower;
+            document.getElementById("res-outfit").textContent = outfit;
+
+            // 4. 改變結果框的邊框顏色，並讓原本隱藏的結果框顯示出來
+            const resultBox = document.getElementById("result-box");
+            resultBox.style.borderLeftColor = mInfo.hex;
+            resultBox.style.display = "block";
+        }
+    </script>
+</body>
+</html>
