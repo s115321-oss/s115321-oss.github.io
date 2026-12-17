@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>專屬生日幸運指南</title>
+    <title>PANTONE 專屬生日色彩指南</title>
 
-    <!-- 1. CSS 樣式區：負責網頁的外觀與排版 -->
+    <!-- 1. CSS 樣式區 -->
     <style>
-        /* 設定整個網頁的背景與字體 */
         body {
             font-family: "Microsoft JhengHei", sans-serif;
             background-color: #f4f7f6;
@@ -18,28 +17,27 @@
             min-height: 100vh;
             margin: 0;
             padding: 20px;
+            transition: background-color 0.6s ease; /* 讓背景色漸變更柔和 */
         }
 
-        /* 中間主要白色卡片區塊 */
         .container {
             background-color: #ffffff;
             width: 100%;
             max-width: 500px;
             padding: 30px;
             border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
             text-align: center;
         }
 
         h1 {
             color: #2c3e50;
             font-size: 24px;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
         }
 
-        /* 下拉選單與按鈕的區域 */
         .input-group {
-            margin-bottom: 20px;
+            margin: 20px 0;
         }
 
         select {
@@ -51,44 +49,65 @@
         }
 
         button {
-            background-color: #4a90e2;
+            background-color: #2c3e50;
             color: white;
             border: none;
             padding: 10px 20px;
             font-size: 16px;
             border-radius: 8px;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: opacity 0.3s;
         }
 
         button:hover {
-            background-color: #357abd;
+            opacity: 0.85;
         }
 
-        /* 結果顯示區塊（預設先隱藏，按下按鈕才出現） */
+        /* 結果顯示區 */
         #result-box {
-            display: none; 
+            display: none;
             margin-top: 25px;
-            padding: 20px;
-            background-color: #f9fbfd;
-            border-radius: 10px;
-            border-left: 5px solid #4a90e2;
             text-align: left;
+        }
+
+        /* 模擬 PANTONE 色票卡片的外觀 */
+        .pantone-card {
+            border: 1px solid #e0e0e0;
+            background: #fff;
+            padding: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+        }
+
+        .pantone-swatch {
+            width: 100%;
+            height: 110px;
+            border-radius: 2px;
+            transition: background-color 0.5s ease;
+        }
+
+        .pantone-label {
+            padding-top: 10px;
+            font-family: Arial, sans-serif;
+        }
+
+        .pantone-label .brand {
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .pantone-label .code {
+            font-size: 14px;
+            color: #555;
+            margin-top: 2px;
+        }
+
+        .info-list {
             line-height: 1.8;
+            padding: 0 5px;
         }
 
-        /* 顏色小圓點 */
-        .color-dot {
-            display: inline-block;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            vertical-align: middle;
-            margin-right: 5px;
-            border: 1px solid #ddd;
-        }
-
-        /* 最下面的規則說明區 */
         .rules-box {
             margin-top: 30px;
             padding-top: 15px;
@@ -101,14 +120,14 @@
 </head>
 <body>
 
-    <!-- 2. HTML 結構區：負責網頁的內容骨架 -->
+    <!-- 2. HTML 結構區 -->
     <div class="container">
-        <h1>✨ 專屬生日幸運指南</h1>
-        <p>請選擇您的出生月份與日期：</p>
+        <h1>🎨 PANTONE 生日色彩指南</h1>
+        <p>選擇您的出生日期，查看專屬色票與幸運建議：</p>
 
         <div class="input-group">
-            <!-- 月份選單 -->
-            <select id="month-select">
+            <!-- 當月份改變時，會觸發 updateDays() 自動更新日期選單 -->
+            <select id="month-select" onchange="updateDays()">
                 <option value="1">1 月</option>
                 <option value="2">2 月</option>
                 <option value="3">3 月</option>
@@ -123,61 +142,69 @@
                 <option value="12">12 月</option>
             </select>
 
-            <!-- 日期選單（選項會由 JavaScript 自動產生） -->
             <select id="day-select"></select>
 
-            <!-- 查詢按鈕 -->
-            <button onclick="showFortune()">查看結果</button>
+            <button onclick="showFortune()">查看色票</button>
         </div>
 
-        <!-- 顯示結果的地方 -->
+        <!-- 結果顯示區 -->
         <div id="result-box">
-            <h2 id="res-title" style="font-size: 18px; margin-top: 0;"></h2>
-            <p><strong>幸運色：</strong><span id="res-color-dot" class="color-dot"></span><span id="res-color"></span></p>
-            <p><strong>幸運物：</strong><span id="res-item"></span></p>
-            <p><strong>生日花：</strong><span id="res-flower"></span></p>
-            <p><strong>適合穿搭：</strong><span id="res-outfit"></span></p>
+            <h2 id="res-title" style="font-size: 18px; margin-top: 0; text-align: center;"></h2>
+            
+            <!-- PANTONE 色票卡 -->
+            <div class="pantone-card">
+                <div id="pantone-swatch" class="pantone-swatch"></div>
+                <div class="pantone-label">
+                    <div class="brand">PANTONE®</div>
+                    <div id="pantone-code" class="code"></div>
+                    <div id="pantone-name" style="font-size: 15px; font-weight: bold; margin-top: 4px;"></div>
+                </div>
+            </div>
+
+            <!-- 其他幸運資訊 -->
+            <div class="info-list">
+                <p><strong>幸運物：</strong><span id="res-item"></span></p>
+                <p><strong>生日花：</strong><span id="res-flower"></span></p>
+                <p><strong>適合穿搭：</strong><span id="res-outfit"></span></p>
+            </div>
         </div>
 
         <!-- 最下面的規則說明 -->
         <div class="rules-box">
             <strong>📖 測驗規則說明：</strong>
             <ol>
-                <li>請在上方下拉選單依序選擇「月份」與「日期」。</li>
-                <li>點擊「查看結果」按鈕，系統將依據您的生日推算專屬幸運資訊。</li>
-                <li>本網頁為簡易趣味測驗，月份決定主色系與花語，日期則對應穿搭與幸運物，結果僅供娛樂參考！</li>
+                <li>請在上方下拉選單依序選擇「月份」與「日期」（系統會自動對應當月天數）。</li>
+                <li>點擊「查看色票」後，系統會依據 366 天色彩光譜演算法，生成該日專屬的 PANTONE 風格色票、花語與穿搭建議。</li>
+                <li>註：本頁面色票名稱與編號為模擬 PANTONE 系統之趣味生成結果，僅供娛樂與穿搭靈感參考。</li>
             </ol>
         </div>
     </div>
 
-    <!-- 3. JavaScript 互動區：負責邏輯計算與畫面更新 -->
+    <!-- 3. JavaScript 互動區 -->
     <script>
-        // (A) 自動產生 1 到 31 號的日期選項
-        const daySelect = document.getElementById("day-select");
-        for (let i = 1; i <= 31; i++) {
-            let option = document.createElement("option");
-            option.value = i;
-            option.textContent = i + " 日";
-            daySelect.appendChild(option);
-        }
-
-        // (B) 準備資料庫：12 個月份的幸運色與生日花
-        const monthData = {
-            1: { color: "石榴紅", hex: "#a93226", flower: "康乃馨" },
-            2: { color: "紫羅蘭色", hex: "#7d3c98", flower: "紫羅蘭" },
-            3: { color: "海藍寶色", hex: "#48c9b0", flower: "水仙花" },
-            4: { color: "鑽石白", hex: "#ecf0f1", flower: "雛菊" },
-            5: { color: "祖母綠", hex: "#27ae60", flower: "鈴蘭" },
-            6: { color: "珍珠粉", hex: "#f5b7b1", flower: "玫瑰" },
-            7: { color: "紅寶石", hex: "#e74c3c", flower: "飛燕草" },
-            8: { color: "橄欖綠", hex: "#82e0aa", flower: "劍蘭" },
-            9: { color: "藍寶石", hex: "#2980b9", flower: "翠菊" },
-            10: { color: "蛋白石橙", hex: "#f39c12", flower: "萬壽菊" },
-            11: { color: "黃玉金", hex: "#f1c40f", flower: "菊花" },
-            12: { color: "土耳其藍", hex: "#1abc9c", flower: "冬青" }
+        // 每個月份的基礎設定（包含該月天數、起始色相 Hue、主題詞與生日花）
+        const monthConfig = {
+            1:  { days: 31, baseHue: 0,   tone: "冬日緋紅", flower: "康乃馨" },
+            2:  { days: 29, baseHue: 330, tone: "靜謐玫瑰", flower: "紫羅蘭" },
+            3:  { days: 31, baseHue: 280, tone: "薄霧紫丁", flower: "水仙花" },
+            4:  { days: 30, baseHue: 210, tone: "春日晴藍", flower: "雛菊" },
+            5:  { days: 31, baseHue: 185, tone: "澄澈湖水", flower: "鈴蘭" },
+            6:  { days: 30, baseHue: 150, tone: "鼠尾草綠", flower: "玫瑰" },
+            7:  { days: 31, baseHue: 120, tone: "盛夏青翠", flower: "飛燕草" },
+            8:  { days: 31, baseHue: 55,  tone: "日光琥珀", flower: "劍蘭" },
+            9:  { days: 30, baseHue: 35,  tone: "秋日暖杏", flower: "翠菊" },
+            10: { days: 31, baseHue: 20,  tone: "焦糖陶土", flower: "萬壽菊" },
+            11: { days: 30, baseHue: 240, tone: "深邃午夜", flower: "菊花" },
+            12: { days: 31, baseHue: 170, tone: "冷冽松綠", flower: "冬青" }
         };
 
-        // 準備資料庫：不同日期對應的幸運物與穿搭
+        // 日期風格形容詞（讓每天的顏色名稱都不一樣）
+        const dayAdjectives = [
+            "柔霧", "晨光", "暮色", "輕盈", "溫潤", "冷萃", "微醺", "沉靜", "明媚", "絲絨",
+            "琥珀", "珍珠", "砂岩", "海鹽", "奶油", "煙燻", "冰霜", "日落", "星塵", "薄荷",
+            "復古", "純粹", "幽微", "暖陽", "清透", "大地", "焦糖", "雲朵", "微風", "寶石", "極光"
+        ];
+
         const luckyItems = ["銀色細項鍊", "皮革筆記本", "香氛護手霜", "復古腕錶", "帆布托特包", "木質調香水", "珍珠耳環"];
         const outfits = [
             "簡約白襯衫搭配牛仔褲，清新又俐落。",
@@ -187,31 +214,76 @@
             "連身洋裝搭配小巧斜背包，輕鬆又有亮點。"
         ];
 
-        // (C) 按下按鈕後執行的函式
+        // (A) 根據選擇的月份，自動更新「日期」選單的選項
+        function updateDays() {
+            const month = document.getElementById("month-select").value;
+            const daySelect = document.getElementById("day-select");
+            const totalDays = monthConfig[month].days;
+
+            daySelect.innerHTML = ""; // 先清空原本的選項
+            for (let i = 1; i <= totalDays; i++) {
+                let option = document.createElement("option");
+                option.value = i;
+                option.textContent = i + " 日";
+                daySelect.appendChild(option);
+            }
+        }
+
+        // (B) 根據月、日計算獨一無二的 PANTONE 風格顏色
+        function getUniquePantoneColor(month, day) {
+            const m = Number(month);
+            const d = Number(day);
+            const config = monthConfig[m];
+
+            // HSL 色彩計算：
+            // 色相 (Hue)：每月一個基礎色相，並隨著日期微調（0~360）
+            const hue = (config.baseHue + (d * 1.2)) % 360;
+            // 飽和度 (Saturation)：在 40% ~ 70% 之間變化，維持高級的莫蘭迪/PANTONE 質感
+            const saturation = 40 + ((d * 7 + m * 3) % 30);
+            // 亮度 (Lightness)：在 45% ~ 75% 之間變化，避免太刺眼或太暗
+            const lightness = 45 + ((d * 5 + m * 11) % 30);
+
+            const hslColor = `hsl(${Math.round(hue)}, ${saturation}%, ${lightness}%)`;
+
+            // 模擬 PANTONE TCX (紡織棉布版) 編號格式，例如：14-2308 TCX
+            const part1 = 11 + (m % 9); 
+            const part2 = String(1000 + (m * 31 + d * 17) % 8999).padStart(4, '0');
+            const code = `${part1}-${part2} TCX`;
+
+            // 組合出每天不重複的中文色名
+            const name = `${dayAdjectives[d - 1]}${config.tone}`;
+
+            return { hsl: hslColor, code: code, name: name };
+        }
+
+        // (C) 按下按鈕後顯示結果
         function showFortune() {
-            // 1. 取得使用者選到的月份與日期
             const month = document.getElementById("month-select").value;
             const day = document.getElementById("day-select").value;
+            const config = monthConfig[month];
 
-            // 2. 從資料庫取出對應的資料
-            const mInfo = monthData[month];
-            // 利用餘數 (%) 讓 1~31 號都能輪流對應到陣列裡的項目，不會出錯
-            const item = luckyItems[(day - 1) % luckyItems.length];
-            const outfit = outfits[(day - 1) % outfits.length];
+            // 取得當天專屬顏色
+            const colorInfo = getUniquePantoneColor(month, day);
 
-            // 3. 把資料填進 HTML 網頁的對應位置
-            document.getElementById("res-title").textContent = `🎉 ${month} 月 ${day} 日的專屬建議`;
-            document.getElementById("res-color").textContent = mInfo.color;
-            document.getElementById("res-color-dot").style.backgroundColor = mInfo.hex;
-            document.getElementById("res-item").textContent = item;
-            document.getElementById("res-flower").textContent = mInfo.flower;
-            document.getElementById("res-outfit").textContent = outfit;
+            // 更新文字內容
+            document.getElementById("res-title").textContent = `${month} 月 ${day} 日 專屬色彩`;
+            document.getElementById("pantone-code").textContent = colorInfo.code;
+            document.getElementById("pantone-name").textContent = colorInfo.name;
+            document.getElementById("pantone-swatch").style.backgroundColor = colorInfo.hsl;
 
-            // 4. 改變結果框的邊框顏色，並讓原本隱藏的結果框顯示出來
-            const resultBox = document.getElementById("result-box");
-            resultBox.style.borderLeftColor = mInfo.hex;
-            resultBox.style.display = "block";
+            document.getElementById("res-item").textContent = luckyItems[(day - 1) % luckyItems.length];
+            document.getElementById("res-flower").textContent = config.flower;
+            document.getElementById("res-outfit").textContent = outfits[(day - 1) % outfits.length];
+
+            // 讓整個網頁背景也帶有一點點該顏色的淺色氛圍
+            document.body.style.backgroundColor = colorInfo.hsl.replace(')', ', 0.15)').replace('hsl', 'hsla');
+
+            // 顯示結果區塊
+            document.getElementById("result-box").style.display = "block";
         }
+
+        // 網頁一載入時，先執行一次產生 1 月的日期
+        updateDays();
     </script>
 </body>
 </html>
