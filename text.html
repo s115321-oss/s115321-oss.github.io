@@ -197,7 +197,7 @@
                 <option value="31">31 日</option>
             </select>
 
-            <button onclick="showFortune()">查看色票</button>
+            <button type="button" onclick="showFortune()">察看結果</button>
         </div>
 
         <div id="result-box">
@@ -228,7 +228,7 @@
             <strong>📖 測驗規則說明：</strong>
             <ol>
                 <li>請在上方下拉選單依序選擇「月份」與「日期」。</li>
-                <li>點擊「查看色票」後，系統會依據 366 天色彩光譜演算法，生成該日專屬的 PANTONE 風格色票、生日花語與穿搭建議。</li>
+                <li>點擊「察看結果」後，系統會依據 366 天色彩光譜演算法，生成該日專屬的 PANTONE 風格色票、生日花語與穿搭建議。</li>
                 <li>註：本頁面色票名稱與編號為模擬 PANTONE 系統之趣味生成結果，僅供娛樂與穿搭靈感參考。</li>
             </ol>
         </div>
@@ -309,4 +309,204 @@
             "2-20": { name: "大藍鈴花（Bluebell）", meaning: "謙遜（Humility）", desc: "微微低垂的藍鈴花如同森林裡的風鈴，展現出不居功、不張揚的優雅。\n你雖然很有能力，卻始終保持謙虛的態度，因此格外受人敬重。" },
             "2-21": { name: "紫番紅花（Purple Crocus）", meaning: "神秘（Mystery）", desc: "深邃優雅的紫色番紅花，散發著一股令人想一探究竟的藝術氣質。\n你擁有豐富的內心世界與敏銳的直覺，常能看見別人忽略的細節。" },
             "2-22": { name: "雛菊（Daisy）", meaning: "純潔（Purity）", desc: "潔白花瓣圍繞著金黃花心的雛菊，象徵著光明磊落與單純的善意。\n你擁有療癒人心的笑容，與你相處總是感到特別舒服沒有壓力。" },
-            "2-23": { name: "杏花（Apr
+            "2-23": { name: "杏花（Apricot Blossom）", meaning: "真摯（Sincerity）", desc: "粉嫩的杏花在春初綻放，代表著毫不掩飾的溫柔與真誠的心意。\n你對待感情認真專一，願意用心經營每一段重要的關係。" },
+            "2-24": { name: "長春花（Periwinkle）", meaning: "愉快的回憶（Pleasant Memories）", desc: "四季常綠且花期長久的長春花，象徵著歷久彌新的友誼與快樂時光。\n你很念舊也很珍惜當下，總能把平凡的日子過成值得紀念的風景。" },
+            "2-25": { name: "麝香玫瑰（Musk Rose）", meaning: "氣質（Grace）", desc: "香氣柔和迷人的麝香玫瑰，代表著舉手投足間流露出的優雅風範。\n你對生活品質有所要求，懂得用細節寵愛自己與身邊的人。" },
+            "2-26": { name: "福壽草（Adonis）", meaning: "回憶（Memory）", desc: "金黃色的福壽草在寒冬末尾迎風綻放，被視為帶來福氣與長壽的吉花。\n你的存在就像是冬日裡的暖陽，總能在關鍵時刻帶給大家力量。" },
+            "2-27": { name: "伯利恆之星（Star of Bethlehem）", meaning: "純淨（Purity）", desc: "潔白六角星形的花朵宛如夜空中的星辰，指引著迷惘的人找到方向。\n你思緒清晰、冷靜理性，是團隊裡非常可靠的智囊角色。" },
+            "2-28": { name: "稻（Rice）", meaning: "豐富（Abundance）", desc: "低頭飽滿的稻穗象徵著豐收、踏實以及對大地的感恩之心。\n你懂得腳踏實地累積實力，未來往往能收穫非常充實且穩定的人生。" },
+            "2-29": { name: "山莓（Wild Strawberry）", meaning: "尊重（Respect）", desc: "四年才出現一次的特別日子，如同隱藏在森林裡珍貴又甜美的山莓。\n出生在這一天的人獨一無二，擁有與眾不同的魅力與絕佳的好運氣。" },
+
+            // ===== 三月份生日花 =====
+            "3-1": { name: "水仙花（Daffodil）", meaning: "尊敬（Respect）", desc: "在早春迎著陽光盛開的水仙花，象徵著嶄新的開始、希望與優雅的氣度。\n受到這種花祝福而生的人，內心光明磊落，懂得尊重他人，因此也深受周遭人的敬重。" },
+            "3-2": { name: "鼠麴草（Cudweed）", meaning: "無私（Selflessness）", desc: "外表樸實卻帶有一層柔和白毛的鼠麴草，總是在春初默默為大地增添一抹溫暖。\n你是一個溫柔體貼、不喜歡與人計較的人，你的善良常在不經意間治癒別人。" },
+            "3-3": { name: "木槿（Hibiscus）", meaning: "溫柔（Gentleness）", desc: "雖然單朵花期短暫，但每天都能綻放出嶄新且美麗花朵的木槿，象徵著持續不斷的溫柔力量。\n你擁有極強的復原力，面對挫折總能很快調整心態，重新以笑容迎接每一天。" },
+            "3-4": { name: "木莓（Raspberry）", meaning: "愛慕（Affection）", desc: "開出可愛小白花並結出甜美果實的木莓，代表著真摯、單純且充滿幸福感的情感。\n你待人真誠熱情，很懂得在生活中製造小驚喜，是大家眼中的開心果。" },
+            "3-5": { name: "矢車菊（Cornflower）", meaning: "纖細（Delicacy）", desc: "如藍寶石般優雅細緻的矢車菊，在微風中搖曳出迷人的田園風情。\n你的心思細膩、感受力極強，能敏銳察覺到別人的情緒變化，是很好的傾聽者。" },
+            "3-6": { name: "黃水仙（Jonquil）", meaning: "活力（Vitality）", desc: "散發迷人香氣的黃水仙，彷彿把春天的陽光都濃縮在金黃色的花瓣裡。\n你充滿行動力與好奇心，只要有你出現的地方，氣氛總是特別明亮有朝氣。" },
+            "3-7": { name: "碎米薺（Cuckooflower）", meaning: "純真（Innocence）", desc: "生長在清澈溪邊的碎米薺，淡雅的色彩訴說著純粹而毫無雜質的心靈。\n你保有難得的赤子之心，不喜歡複雜的算計，簡單的快樂就能讓你滿足。" },
+            "3-8": { name: "野生栗（Sweet Chestnut）", meaning: "誠實（Honesty）", desc: "高大挺拔的栗樹在春季抽出新芽，象徵著坦蕩、正直與值得託付的品格。\n你做事腳踏實地、說到做到，是朋友與團隊中最值得信賴的靠山。" },
+            "3-9": { name: "落葉松（Larch）", meaning: "勇敢（Audacity）", desc: "即使在寒冷高地也能挺拔生長的落葉松，代表著不畏艱難、勇於嘗試的冒險精神。\n你擁有獨立思考的能力與果斷的執行力，總能在關鍵時刻做出正確的決定。" },
+            "3-10": { name: "榆樹（Elm）", meaning: "高貴（Dignity）", desc: "枝葉繁茂、氣勢恢宏的榆樹，自古以來便象徵著從容不迫的風範與智慧。\n你氣質沉穩，不容易被外界的流言蜚語動搖，自帶一種令人信服的領袖魅力。" },
+            "3-11": { name: "菊苣（Chicory）", meaning: "謹慎（Frugality）", desc: "總在清晨綻放湛藍花朵的菊苣，懂得順應自然節奏，展現出理性與節制的智慧。\n你行事穩重、懂得未雨綢繆，不論在理財或生活規劃上都非常有條理。" },
+            "3-12": { name: "柳樹（Willow）", meaning: "柔韌（Flexibility）", desc: "隨風擺動的柳枝看似柔弱，卻擁有極佳的韌性，不容易被狂風折斷。\n你懂得圓融處事，面對變動能彈性應對，是兼具溫柔與堅強的類型。" },
+            "3-13": { name: "山茶花（Camellia）", meaning: "謙遜（Humility）", desc: "花形優雅、葉片翠綠常青的山茶花，不與百花爭艷，卻散發出獨特的古典韻味。\n你內斂而有內涵，不需要過度張揚，身邊的人自然能感受到你的才華。" },
+            "3-14": { name: "杏仁花（Almond Blossom）", meaning: "希望（Hope）", desc: "在春季最早報春的杏仁花，粉白相間的花海帶來了溫暖與全新的期待。\n你是一個樂觀的夢想家，總能在平凡的日子裡看見未來的無限可能。" },
+            "3-15": { name: "毒芹（Hemlock）", meaning: "洞察（Insight）", desc: "在自然界中姿態獨特的植物，象徵著冷靜的觀察力與不輕易受騙的智慧。\n你看事情總是比別人更透徹，擁有極佳的直覺，不容易被表面現象迷惑。" },
+            "3-16": { name: "纈草（Valerian）", meaning: "適應力（Accommodating）", desc: "帶有舒緩氣息的纈草，能讓人放鬆緊繃的神經，帶來內心的平靜。\n你擁有極佳的親和力，無論身處什麼樣的環境都能很快融入其中。" },
+            "3-17": { name: "酢漿草（Shamrock）", meaning: "幸運（Good Luck）", desc: "三片心形葉片組成的酢漿草，自古以來就被視為帶來好運與祝福的象徵。\n你似乎總有不錯的直覺與機運，樂觀的心態也會為你吸引許多好事發生。" },
+            "3-18": { name: "蘆筍（Asparagus）", meaning: "包容（Tolerance）", desc: "在春雨滋潤下迅速抽芽生長，姿態舒展自然，象徵著寬廣的胸懷。\n你脾氣溫和、懂得換位思考，和朋友相處總是能讓人感到非常自在。" },
+            "3-19": { name: "梔子花（Gardenia）", meaning: "喜悅（Joy）", desc: "潔白無瑕且香氣濃郁的梔子花，象徵著純粹的快樂與內心的滿足。\n你擁有優雅的品味與感性的靈魂，懂得用心感受生活中的每一份美好。" },
+            "3-20": { name: "紫鬱金香（Purple Tulip）", meaning: "永恆的愛（Eternal Love）", desc: "高貴神秘的紫鬱金香，線條簡潔俐落，展現出深情且專一的獨特魅力。\n你對待感情非常認真，一旦認定了對方，就會用長久的行動去守護。" },
+            "3-21": { name: "春蘭（Spring Orchid）", meaning: "優雅（Grace）", desc: "在山谷間幽幽綻放的春蘭，散發著淡雅清香，代表著脫俗的氣質與修養。\n你重視生活質感，有著自己獨特的步調，不喜歡盲目追隨潮流。" },
+            "3-22": { name: "錦葵（Mallow）", meaning: "恩惠（Beneficence）", desc: "色彩柔和的錦葵在陽光下自在舒展，象徵著樂於助人的溫暖心意。\n你擁有一顆柔軟善良的心，總是願意在他人需要時伸出援手。" },
+            "3-23": { name: "唐菖蒲（Gladiolus）", meaning: "堅毅（Strength of Character）", desc: "花莖筆直挺拔、層層往上綻放的唐菖蒲，象徵著穩健的成長與不屈的精神。\n你對自己的目標非常明確，會一步一腳印地朝著理想前進。" },
+            "3-24": { name: "加州罌粟（California Poppy）", meaning: "富足（Wealth）", desc: "金黃燦爛的加州罌粟在微風中閃閃發光，帶來滿滿的陽光與豐盛的能量。\n你的思維正向且開闊，總能為自己創造出豐富的資源與機會。" },
+            "3-25": { name: "蔓長春花（Trailing Periwinkle）", meaning: "友誼（Friendship）", desc: "四季常綠、綿延生長的蔓長春花，象徵著不會隨時間褪色的長久情誼。\n你非常重視與老朋友的連結，是大家心目中最念舊也最講義氣的夥伴。" },
+            "3-26": { name: "白報春花（White Primrose）", meaning: "純潔（Purity）", desc: "如雪般潔淨的白報春花，在早春帶來一股清新脫俗的寧靜氣息。\n你追求簡單而真實的生活，內心的坦蕩讓你總是散發著清爽的魅力。" },
+            "3-27": { name: "荷包花（Calceolaria）", meaning: "獨特（Uniqueness）", desc: "外型宛如小巧荷包般可愛逗趣，總能在第一時間吸引眾人的目光。\n你充滿創意與幽默感，不喜歡千篇一律的事物，總能想出令人驚喜的點子。" },
+            "3-28": { name: "刺槐（Black Locust）", meaning: "優雅的友情（Elegance）", desc: "垂墜如白色風鈴般的花串散發甜美花香，象徵著令人感到舒服的距離感與風度。\n你在社交場合表現得體，既懂得尊重別人，也保有自己獨立的空間。" },
+            "3-29": { name: "牛蒡花（Burdock）", meaning: "務實（Practicality）", desc: "根系深厚且生命力強韌的植物，代表著不慕虛華、重視實質價值的生活態度。\n你做事邏輯清晰、講求效率，總能找出最直接有效的方法解決問題。" },
+            "3-30": { name: "金雀花（Broom）", meaning: "整潔（Neatness）", desc: "開滿明亮金黃小花的金雀花，在春風裡展現出清爽俐落的活力。\n你喜歡井然有序的生活環境，清晰的思緒讓你做起事來總是事半功倍。" },
+            "3-31": { name: "黑種草（Love-in-a-Mist）", meaning: "神秘（Mystery）", desc: "被纖細綠葉輕輕環繞的淡藍色花朵，宛如藏在薄霧中的精靈般迷人。\n你帶有獨特的文藝氣息與內在深度，越是深入相處，越能發現你的魅力。" },
+
+            // ===== 四月份生日花 =====
+            "4-1": { name: "山雀花（Pea）", meaning: "優雅的約定（Promise）", desc: "在春風中展開如蝶翼般花瓣的山雀花，象徵著美好的期許與真摯的承諾。\n受到這種花祝福而生的人，重視信用與人情味，總能為身邊的人帶來安心感。" },
+            "4-2": { name: "白香堇菜（White Violet）", meaning: "坦誠（Candor）", desc: "純白雅致的白香堇菜散發淡雅清香，代表著毫無掩飾的真誠心靈。\n你待人真摯、不喜歡虛偽的客套，真性情正是你最吸引人的地方。" },
+            "4-3": { name: "綠花貝母（Snake's Head Fritillary）", meaning: "威嚴（Majesty）", desc: "花瓣上帶有獨特格子紋路的綠花貝母，在春日草地上顯得格外高貴出眾。\n你擁有獨特的審美眼光與自信，不隨波逐流，自帶令人印象深刻的氣場。" },
+            "4-4": { name: "紅花貝母（Crown Imperial）", meaning: "耀眼（Brilliance）", desc: "如同皇冠般昂首綻放的紅花貝母，象徵著自信、活力與非凡的領導力。\n你總是充滿幹勁，勇於表現自己的才華，是團隊中不可或缺的靈魂人物。" },
+            "4-5": { name: "黃冠貝母（Yellow Fritillary）", meaning: "熱情（Warmth）", desc: "明亮的金黃花朵在陽光下熠熠生輝，傳遞出溫暖且正面的能量。\n你性格開朗大方，總能用樂觀的態度帶動周圍的氣氛，人緣極佳。" },
+            "4-6": { name: "水仙百合（Alstroemeria）", meaning: "友誼（Devotion）", desc: "花色豐富且花期長久的水仙百合，象徵著互相扶持、長長久久的深厚情誼。\n你非常珍惜朋友，無論對方身處順境或逆境，都會默默陪伴在身邊。" },
+            "4-7": { name: "白頭翁（Pasque Flower）", meaning: "信賴（Trust）", desc: "帶有柔軟絨毛的紫白色花朵，在春季初期展現出溫柔而堅定的力量。\n你為人可靠、做事踏實，是朋友遇到困難時第一個想傾訴的對象。" },
+            "4-8": { name: "常春藤（Ivy）", meaning: "永恆的羈絆（Fidelity）", desc: "四季常青且緊密攀附生長的常春藤，代表著長久不變的忠誠與守護。\n你對感情非常專一，一旦認定了重要的人，就會全心全意去經營與維護。" },
+            "4-9": { name: "紅三葉草（Red Clover）", meaning: "勤勉（Industry）", desc: "在田野間默默茁壯、滋養大地的紅三葉草，象徵著踏實努力與豐盛的回報。\n你相信一分耕耘一分收穫，穩紮穩打的態度讓你總能達成自己設定的目標。" },
+            "4-10": { name: "長春花（Periwinkle）", meaning: "快樂的回憶（Happy Memories）", desc: "綻放出清爽藍紫色小花的長春花，象徵著值得珍藏的友情與美好時光。\n你懂得在平凡的日常中尋找小確幸，與你相處總是輕鬆又充滿歡笑。" },
+            "4-11": { name: "花毛茛（Ranunculus）", meaning: "魅力（Charm）", desc: "層層疊疊的花瓣如絲綢般柔美，散發著令人移不開視線的迷人風采。\n你擁有極佳的品味與表達能力，在任何場合都能自然散發出優雅的魅力。" },
+            "4-12": { name: "桃花（Peach Blossom）", meaning: "好運與愛（Good Fortune）", desc: "粉嫩嬌豔的桃花迎著春風盛開，自古以來便象徵著浪漫、幸福與好人緣。\n你性格溫柔討喜，總能吸引許多美好的緣分與貴人相助。" },
+            "4-13": { name: "黃金葛（Pothos）", meaning: "堅韌（Resilience）", desc: "無論在什麼環境都能蓬勃生長的黃金葛，代表著強大的適應力與生命力。\n你在面對生活中的變動時，總能迅速調整步調，找到最適合自己的生存方式。" },
+            "4-14": { name: "琉璃苣（Borage）", meaning: "勇氣（Courage）", desc: "如星星般綻放的湛藍小花，在歐洲傳統中象徵著帶來勇氣與開朗的心情。\n你內心住著一個勇敢的冒險家，面對挑戰總能昂首闊步、不輕言退縮。" },
+            "4-15": { name: "繁縷（Chickweed）", meaning: "溫馨（Warmth）", desc: "開著可愛白色星形小花的繁縷，總在春日早晨悄悄點亮翠綠的草地。\n你性格溫和親切，總是能用細膩的體貼讓身邊的人感到如沐春風。" },
+            "4-16": { name: "鬱金香（Tulip）", meaning: "博愛與祝福（Perfect Love）", desc: "線條優雅簡約的鬱金香，在陽光下大方綻放，象徵著真摯的祝福與喜悅。\n你心胸開闊、慷慨大方，總能用真誠的微笑化解彼此之間的距離。" },
+            "4-17": { name: "鳶尾花（Iris）", meaning: "好消息（Good News）", desc: "如彩虹女神使者般優雅的鳶尾花，象徵著希望、靈感與即將到來的喜訊。\n你擁有敏銳的直覺與創造力，常能為團隊帶來令人眼睛一亮的新點子。" },
+            "4-18": { name: "紫羅蘭（Violet）", meaning: "謙遜（Modesty）", desc: "藏身在綠葉間散發清香的紫羅蘭，展現出不張揚卻深具內涵的優雅。\n你雖然很有才華，卻始終保持謙虛低調，反而因此更容易獲得大家的敬重。" },
+            "4-19": { name: "飛燕草（Larkspur）", meaning: "自由（Freedom）", desc: "在微風中搖曳生姿的飛燕草，象徵著無拘無束的靈魂與開闊的視野。\n你喜歡探索未知的世界，討厭被死板的規則束縛，活得自在又灑脫。" },
+            "4-20": { name: "梨花（Pear Blossom）", meaning: "純潔（Purity）", desc: "如雪般潔淨清新的梨花，在春季帶來一股不染塵埃的寧靜氣息。\n你追求簡單純粹的生活，內心的坦蕩讓你總是散發著令人舒服的氣質。" },
+            "4-21": { name: "鈴蘭（Lily of the Valley）", meaning: "幸福歸來（Return of Happiness）", desc: "宛如白色小風鈴般垂墜的鈴蘭，傳說能為遇見它的人帶來純粹的幸福。\n你自帶一股溫柔療癒的氣場，總能讓身旁的人感到安心與放鬆。" },
+            "4-22": { name: "翠雀花（Delphinium）", meaning: "清明（Clarity）", desc: "色澤澄澈如晴空的翠雀花，象徵著清晰的思緒與堅定的信念。\n你看事情理智透徹，不容易被情緒左右，總能在混亂中找出最佳解答。" },
+            "4-23": { name: "桔梗（Balloon Flower）", meaning: "真誠（Sincerity）", desc: "典雅的藍紫色花苞緩緩綻放，蘊含著深情、專一與不變的真心。\n你對待每一段關係都非常認真，願意花時間去傾聽與守護對方。" },
+            "4-24": { name: "天竺葵（Geranium）", meaning: "安慰（Comfort）", desc: "色彩鮮明且散發獨特草本香氣的天竺葵，能撫平煩躁與不安的情緒。\n你總是充滿正能量，是朋友在低潮時最可靠的避風港。" },
+            "4-25": { name: "金盞花（Calendula）", meaning: "希望（Hope）", desc: "宛如小太陽般的金盞花，無論陰晴都散發著明亮且充滿活力的光彩。\n你的樂觀與堅持能感染身邊的每個人，總能把危機化為轉機。" },
+            "4-26": { name: "碎米薺（Cuckooflower）", meaning: "熱情（Enthusiasm）", desc: "在春雨過後自在盛開的碎米薺，展現出純真無邪卻又充滿活力的姿態。\n你對感興趣的事物總有無限熱情，行動力十足，非常容易吸引志同道合的夥伴。" },
+            "4-27": { name: "睡蓮（Water Lily）", meaning: "純淨（Purity）", desc: "靜靜浮於水面上的睡蓮，出淤泥而不染，象徵著平靜與從容的優雅。\n無論外界環境如何變化，你都能保持內心的平衡，優雅地走自己的路。" },
+            "4-28": { name: "毛地黃（Foxglove）", meaning: "不懈（Persistence）", desc: "一串串往上層層綻放的毛地黃，象徵著目標明確且不斷向上突破的決心。\n你擁有極強的專注力與毅力，只要下定決心，就一定能看到成果。" },
+            "4-29": { name: "山茶花（Camellia）", meaning: "理想（Ideal）", desc: "在春夏之交依然保持翠綠與優雅花形的山茶花，代表著對完美的堅持。\n你對生活有自己的標準與品味，願意用心去雕琢每一個小細節。" },
+            "4-30": { name: "金雀花（Golden Chain）", meaning: "燦爛（Radiance）", desc: "垂墜如金色瀑布般的花串，為春末夏初增添了無比華麗且溫暖的色彩。\n你天生自帶耀眼的魅力，大方自信的態度讓你在人群中總是格外閃亮。" }
+        };
+
+        // 5~12 月份的備用生日花庫
+        const monthlyFlowers = {
+            5: [
+                { name: "鈴蘭（Lily of the Valley）", meaning: "幸福歸來", desc: "一串串宛如白色風鈴的小花，傳說能為收到它的人帶來純粹的幸福。\n你擁有一種安靜卻迷人的氣質，讓人忍不住想靠近。" },
+                { name: "山楂花（Hawthorn）", meaning: "希望與守護", desc: "潔白繁盛的山楂花，在微風中展現生機盎然的春天活力。" },
+                { name: "康乃馨（Carnation）", meaning: "溫暖與感謝", desc: "層層疊疊的花瓣象徵著細膩且長久的愛，溫柔而堅定。" }
+            ],
+            6: [
+                { name: "玫瑰（Rose）", meaning: "熱情與優雅", desc: "被譽為花中皇后的玫瑰，象徵著自信、浪漫與勇於表達內心的情感。\n你對生活有著獨特的品味，總能散發耀眼的光芒。" },
+                { name: "忍冬（Honeysuckle）", meaning: "奉獻與真愛", desc: "纏繞生長的忍冬花朵清香宜人，代表著長久而深厚的羈絆。" },
+                { name: "薰衣草（Lavender）", meaning: "寧靜與等待", desc: "淡紫色的花海能撫平焦慮，象徵著沉穩內斂的智慧與療癒力。" }
+            ],
+            7: [
+                { name: "飛燕草（Delphinium）", meaning: "自由與輕盈", desc: "如藍天般清澈的飛燕草，象徵著不拘小節的靈魂與開闊的心胸。\n喜歡探索新事物，總能在旅途中發現意想不到的驚喜。" },
+                { name: "睡蓮（Water Lily）", meaning: "純淨與從容", desc: "靜靜浮在水面的睡蓮，無論外界如何喧囂，都能保持內心的平靜與優雅。" },
+                { name: "向日葵（Sunflower）", meaning: "陽光與信念", desc: "永遠朝著太陽微笑的向日葵，代表著樂觀、堅定與滿滿的正能量。" }
+            ],
+            8: [
+                { name: "劍蘭（Gladiolus）", meaning: "堅毅與誠實", desc: "挺拔修長的劍蘭象徵著高尚的節操與不輕易妥協的勇氣。\n面對目標時總是全神貫注，讓人覺得非常可靠。" },
+                { name: "罌粟花（Poppy）", meaning: "想像力與安慰", desc: "如絲綢般薄透的花瓣，象徵著豐富的創造力與浪漫的藝術氣息。" },
+                { name: "茉莉花（Jasmine）", meaning: "親切與純潔", desc: "夏日夜晚裡最迷人的清香，代表著低調而真誠的溫柔魅力。" }
+            ],
+            9: [
+                { name: "翠菊（Aster）", meaning: "智慧與信賴", desc: "如同秋夜星光般綻放的翠菊，象徵著清晰的思緒與值得信賴的品格。\n在朋友需要建議時，你總是最冷靜又貼心的傾聽者。" },
+                { name: "牽牛花（Morning Glory）", meaning: "珍惜與短暫的美好", desc: "隨著晨光展開花瓣，提醒我們把握每個早晨的新鮮感與靈感。" },
+                { name: "桔梗（Balloon Flower）", meaning: "不變的愛與真誠", desc: "典雅的藍紫色花苞，蘊含著深情與內斂的堅強。" }
+            ],
+            10: [
+                { name: "萬壽菊（Marigold）", meaning: "溫暖與創造力", desc: "如秋日暖陽般的金黃色彩，帶來活力、勇氣與源源不絕的好運。\n你的熱情與直率，總能讓身邊的氣氛變得輕鬆愉快。" },
+                { name: "波斯菊（Cosmos）", meaning: "和諧與自由", desc: "在秋風中搖曳的波斯菊，象徵著隨遇而安的豁達與自在。" },
+                { name: "桂花（Osmanthus）", meaning: "芬芳與謙遜", desc: "花朵雖小卻香氣遠播，代表著低調卻無法忽視的內在才華。" }
+            ],
+            11: [
+                { name: "菊花（Chrysanthemum）", meaning: "高潔與喜樂", desc: "在深秋依然傲然盛開的菊花，象徵著不畏寒霜的韌性與從容的氣度。\n懂得在獨處時沉澱自己，擁有成熟迷人的內在世界。" },
+                { name: "山茶花（Camellia）", meaning: "內斂的魅力", desc: "層次分明的花瓣散發著沉穩的優雅，代表著含蓄而深沉的情感。" },
+                { name: "銀杏（Ginkgo）", meaning: "永恆與希望", desc: "金黃色的扇形葉片在秋末閃閃發光，象徵著長久的陪伴與祝福。" }
+            ],
+            12: [
+                { name: "冬青（Holly）", meaning: "祝福與守護", desc: "翠綠的葉片與鮮紅的果實，在冬季裡帶來溫暖的節慶氣息與好運。\n你的存在就像是冬日裡的熱可可，總能帶給人滿滿的安全感。" },
+                { name: "水仙（Paperwhite）", meaning: "純淨與自我肯定", desc: "清新的白色花朵在歲末綻放，象徵著帶著自信迎向全新的一年。" },
+                { name: "聖誕紅（Poinsettia）", meaning: "熱情與成功", desc: "耀眼的紅色苞片點亮了寒冬，代表著充滿活力的行動力與美好的祝願。" }
+            ]
+        };
+
+        const dayAdjectives = [
+            "柔霧", "晨光", "暮色", "輕盈", "溫潤", "冷萃", "微醺", "沉靜", "明媚", "絲絨",
+            "琥珀", "珍珠", "砂岩", "海鹽", "奶油", "煙燻", "冰霜", "日落", "星塵", "薄荷",
+            "復古", "純粹", "幽微", "暖陽", "清透", "大地", "焦糖", "雲朵", "微風", "寶石", "極光"
+        ];
+
+        const luckyItems = ["銀色細項鍊", "皮革筆記本", "香氛護手霜", "復古腕錶", "帆布托特包", "木質調香水", "珍珠耳環"];
+        const outfits = [
+            "簡約白襯衫搭配牛仔褲，清新又俐落。",
+            "寬鬆針織毛衣與百褶長裙，散發溫柔氣質。",
+            "大地色系風衣搭配短靴，展現知性魅力。",
+            "微正式西裝外套與休閒球鞋，混搭出時尚感。",
+            "連身洋裝搭配小巧斜背包，輕鬆又有亮點。"
+        ];
+
+        function updateDays() {
+            const month = document.getElementById("month-select").value;
+            const daySelect = document.getElementById("day-select");
+            const currentDay = Number(daySelect.value) || 1;
+            const totalDays = monthConfig[month].days;
+
+            daySelect.innerHTML = "";
+            for (let i = 1; i <= totalDays; i++) {
+                const option = document.createElement("option");
+                option.value = i;
+                option.textContent = i + " 日";
+                daySelect.appendChild(option);
+            }
+
+            daySelect.value = currentDay <= totalDays ? currentDay : totalDays;
+        }
+
+        function getUniquePantoneColor(month, day) {
+            const m = Number(month);
+            const d = Number(day);
+            const config = monthConfig[m];
+
+            const hue = (config.baseHue + (d * 1.2)) % 360;
+            const saturation = 40 + ((d * 7 + m * 3) % 30);
+            const lightness = 45 + ((d * 5 + m * 11) % 30);
+
+            const hslColor = `hsl(${Math.round(hue)}, ${saturation}%, ${lightness}%)`;
+            const part1 = 11 + (m % 9); 
+            const part2 = String(1000 + (m * 31 + d * 17) % 8999).padStart(4, '0');
+            const code = `${part1}-${part2} TCX`;
+            const name = `${dayAdjectives[(d - 1) % dayAdjectives.length]}${config.tone}`;
+
+            return { hsl: hslColor, code: code, name: name };
+        }
+
+        function showFortune() {
+            const month = document.getElementById("month-select").value;
+            const day = document.getElementById("day-select").value;
+            const dateKey = `${month}-${day}`;
+            const colorInfo = getUniquePantoneColor(month, day);
+
+            let flowerInfo = flowerData[dateKey];
+            if (!flowerInfo) {
+                const list = monthlyFlowers[month] || [{ name: "專屬之花", meaning: "祝福", desc: "願你的每一天都如花般綻放。" }];
+                flowerInfo = list[(Number(day) - 1) % list.length];
+            }
+
+            document.getElementById("res-title").textContent = `${month} 月 ${day} 日 專屬色彩`;
+            document.getElementById("pantone-code").textContent = colorInfo.code;
+            document.getElementById("pantone-name").textContent = colorInfo.name;
+            document.getElementById("pantone-swatch").style.backgroundColor = colorInfo.hsl;
+
+            document.getElementById("res-flower").textContent = flowerInfo.name;
+            document.getElementById("res-flower-meaning").textContent = flowerInfo.meaning;
+            document.getElementById("res-flower-desc").textContent = flowerInfo.desc;
+            document.getElementById("flower-box").style.borderLeftColor = colorInfo.hsl;
+
+            document.getElementById("res-item").textContent = luckyItems[(Number(day) - 1) % luckyItems.length];
+            document.getElementById("res-outfit").textContent = outfits[(Number(day) - 1) % outfits.length];
+
+            document.body.style.backgroundColor = colorInfo.hsl.replace(')', ', 0.15)').replace('hsl', 'hsla');
+            document.getElementById("result-box").style.display = "block";
+        }
+
+        updateDays();
+    </script>
+</body>
+</html>
