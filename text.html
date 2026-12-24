@@ -128,6 +128,19 @@
             padding: 0 5px;
         }
 
+        .outfit-box {
+            background-color: #fafafa;
+            border: 1px solid #ececec;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-top: 8px;
+            line-height: 1.9;
+        }
+
+        .outfit-box p {
+            margin: 0;
+        }
+
         .rules-box {
             margin-top: 30px;
             padding-top: 15px;
@@ -219,8 +232,13 @@
             </div>
 
             <div class="info-list">
-                <p><strong>幸運物：</strong><span id="res-item"></span></p>
-                <p><strong>適合穿搭：</strong><span id="res-outfit"></span></p>
+                <p style="margin-bottom: 8px;"><strong>幸運物：</strong><span id="res-item"></span></p>
+                <p style="margin: 0 0 4px 0;"><strong>適合穿搭：</strong></p>
+                <div class="outfit-box">
+                    <p><strong>上身：</strong><span id="res-top"></span></p>
+                    <p><strong>下身：</strong><span id="res-bottom"></span></p>
+                    <p><strong>鞋款：</strong><span id="res-shoes"></span></p>
+                </div>
             </div>
         </div>
 
@@ -722,7 +740,7 @@
             "戴上它世界就變酷了的太陽眼鏡"
         ];
 
-        // 使用固定種子（Seed）打亂陣列，確保「不按照原順序」且「同一天每次查詢結果固定不變」
+        // 固定種子打亂陣列，確保「不按照原順序」且「同一天每次查詢結果固定不變」
         function shuffleWithSeed(array, seed) {
             const arr = [...array];
             let m = arr.length, t, i;
@@ -746,12 +764,37 @@
             "復古", "純粹", "幽微", "暖陽", "清透", "大地", "焦糖", "雲朵", "微風", "寶石", "極光"
         ];
 
-        const outfits = [
-            "簡約白襯衫搭配牛仔褲，清新又俐落。",
-            "寬鬆針織毛衣與百褶長裙，散發溫柔氣質。",
-            "大地色系風衣搭配短靴，展現知性魅力。",
-            "微正式西裝外套與休閒球鞋，混搭出時尚感。",
-            "連身洋裝搭配小巧斜背包，輕鬆又有亮點。"
+        // 服裝打扮：上身（10款）、下身（8款）、鞋款（5款）
+        const tops = [
+            "重磅素色白 T 恤",
+            "重磅炭黑短 T",
+            "寬版藍白條紋襯衫",
+            "硬挺牛津布白襯衫",
+            "短寬版（Boxy）大學 T",
+            "落肩連帽衛衣（帽 T）",
+            "羅紋微高領打底衫",
+            "寬鬆 V 領針織背心",
+            "廓形墊肩西裝外套",
+            "復古水洗丹寧夾克"
+        ];
+
+        const bottoms = [
+            "黑色垂墜感打褶西裝褲",
+            "淺灰直筒西裝寬褲",
+            "復古水洗直筒牛仔褲",
+            "原色深藍寬版丹寧褲",
+            "卡其色斜紋工作褲",
+            "軍綠色多口袋工裝褲",
+            "黑色尼龍降落傘褲",
+            "及膝百慕達五分短褲"
+        ];
+
+        const shoes = [
+            "黑色厚底樂福鞋",
+            "復古灰白慢跑鞋",
+            "經典高筒帆布鞋",
+            "黑色切爾西短靴",
+            "簡約小白鞋（德訓鞋）"
         ];
 
         function updateDays() {
@@ -811,13 +854,19 @@
             document.getElementById("res-flower-desc").textContent = flowerInfo.desc;
             document.getElementById("flower-box").style.borderLeftColor = colorInfo.hsl;
 
-            // 計算當天是一年 366 天中的第幾天（索引 0~365），對應打亂後的專屬幸運小物
+            // 計算當天是一年 366 天中的第幾天（索引 0~365）
             let dayIndex = Number(day) - 1;
             for (let m = 1; m < Number(month); m++) {
                 dayIndex += monthConfig[m].days;
             }
+
+            // 對應專屬幸運小物
             document.getElementById("res-item").textContent = luckyItems[dayIndex % luckyItems.length];
-            document.getElementById("res-outfit").textContent = outfits[(Number(day) - 1) % outfits.length];
+
+            // 對應專屬穿搭（錯開乘數以產生豐富且固定的上身/下身/鞋款組合）
+            document.getElementById("res-top").textContent = tops[(dayIndex * 3 + Number(month)) % tops.length];
+            document.getElementById("res-bottom").textContent = bottoms[(dayIndex * 5 + Number(day)) % bottoms.length];
+            document.getElementById("res-shoes").textContent = shoes[(dayIndex * 7 + Number(month) * 2) % shoes.length];
 
             document.body.style.backgroundColor = colorInfo.hsl.replace(')', ', 0.15)').replace('hsl', 'hsla');
             document.getElementById("result-box").style.display = "block";
