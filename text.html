@@ -20,7 +20,45 @@
             transition: background-color 0.6s ease;
         }
 
+        /* 背景漂浮小圖案層（只出現在無文字的留白背景，不影響點擊與閱讀） */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* 確保滑鼠可以穿透，不影響選單與按鈕 */
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-item {
+            position: absolute;
+            opacity: 0.7; /* 不透明度 70% */
+            user-select: none;
+            animation: floatDrift ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes floatDrift {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(12px, -18px) rotate(8deg);
+            }
+            66% {
+                transform: translate(-10px, -30px) rotate(-6deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+
+        /* 主卡片（浮在小圖案上方） */
         .container {
+            position: relative;
+            z-index: 1;
             background-color: #ffffff;
             width: 100%;
             max-width: 520px;
@@ -152,6 +190,9 @@
     </style>
 </head>
 <body>
+
+    <!-- 漂浮可愛小圖案容器 -->
+    <div class="floating-bg" id="floating-bg" aria-hidden="true"></div>
 
     <!-- 2. HTML 結構區 -->
     <div class="container">
@@ -872,7 +913,46 @@
             document.getElementById("result-box").style.display = "block";
         }
 
+        // 生成只分布在周圍空白處的可愛漂浮小圖案
+        function initFloatingIcons() {
+            const bg = document.getElementById("floating-bg");
+            if (!bg) return;
+
+            const icons = ["🌸", "✨", "🍀", "☁️", "⭐", "🌼", "🫧", "🎀", "💫", "🌿"];
+            
+            // 刻意避開正中央（主卡片位置），將圖案分布在左右兩側與四個角落
+            const positions = [
+                { left: "5%",  top: "12%", size: "26px", dur: "7s",  delay: "0s" },
+                { left: "14%", top: "30%", size: "22px", dur: "9s",  delay: "-2s" },
+                { left: "6%",  top: "52%", size: "28px", dur: "8s",  delay: "-4s" },
+                { left: "16%", top: "74%", size: "24px", dur: "10s", delay: "-1s" },
+                { left: "8%",  top: "88%", size: "20px", dur: "7.5s",delay: "-3s" },
+                { left: "88%", top: "10%", size: "24px", dur: "8.5s",delay: "-1.5s" },
+                { left: "82%", top: "28%", size: "28px", dur: "9.5s",delay: "-3.5s" },
+                { left: "91%", top: "48%", size: "22px", dur: "7.2s",delay: "-0.5s" },
+                { left: "84%", top: "68%", size: "26px", dur: "10.5s",delay: "-2.5s" },
+                { left: "89%", top: "86%", size: "24px", dur: "8.2s",delay: "-4.5s" },
+                { left: "26%", top: "8%",  size: "20px", dur: "9s",  delay: "-2s" },
+                { left: "72%", top: "7%",  size: "20px", dur: "8s",  delay: "-1s" },
+                { left: "28%", top: "92%", size: "20px", dur: "8.5s",delay: "-3s" },
+                { left: "70%", top: "91%", size: "22px", dur: "9.5s",delay: "-0.8s" }
+            ];
+
+            positions.forEach((pos, idx) => {
+                const el = document.createElement("span");
+                el.className = "floating-item";
+                el.textContent = icons[idx % icons.length];
+                el.style.left = pos.left;
+                el.style.top = pos.top;
+                el.style.fontSize = pos.size;
+                el.style.animationDuration = pos.dur;
+                el.style.animationDelay = pos.delay;
+                bg.appendChild(el);
+            });
+        }
+
         updateDays();
+        initFloatingIcons();
     </script>
 </body>
 </html>
