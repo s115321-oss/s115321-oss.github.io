@@ -20,14 +20,14 @@
             transition: background-color 0.6s ease;
         }
 
-        /* 背景漂浮小圖案層（只出現在無文字的留白背景，不影響點擊與閱讀） */
+        /* 背景固定小圖案層（只出現在無文字的留白背景，不影響點擊與閱讀） */
         .floating-bg {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            pointer-events: none; /* 確保滑鼠可以穿透，不影響選單與按鈕 */
+            pointer-events: none;
             overflow: hidden;
             z-index: 0;
         }
@@ -36,23 +36,9 @@
             position: absolute;
             opacity: 0.7; /* 不透明度 70% */
             user-select: none;
-            animation: floatDrift ease-in-out infinite;
-            will-change: transform;
-        }
-
-        @keyframes floatDrift {
-            0% {
-                transform: translate(0, 0) rotate(0deg);
-            }
-            33% {
-                transform: translate(12px, -18px) rotate(8deg);
-            }
-            66% {
-                transform: translate(-10px, -30px) rotate(-6deg);
-            }
-            100% {
-                transform: translate(0, 0) rotate(0deg);
-            }
+            background-image: url("126191149.webp"); /* 讀取你的圖片 */
+            background-repeat: no-repeat;
+            mix-blend-mode: multiply; /* 自動讓圖片的白色背景變透明，融入底色 */
         }
 
         /* 主卡片（浮在小圖案上方） */
@@ -191,7 +177,7 @@
 </head>
 <body>
 
-    <!-- 漂浮可愛小圖案容器 -->
+    <!-- 固定可愛小圖案容器 -->
     <div class="floating-bg" id="floating-bg" aria-hidden="true"></div>
 
     <!-- 2. HTML 結構區 -->
@@ -913,40 +899,43 @@
             document.getElementById("result-box").style.display = "block";
         }
 
-        // 生成只分布在周圍空白處的可愛漂浮小圖案
+        // 從 126191149.webp 中精選 15 個小圖案，固定放置在周圍留白處
         function initFloatingIcons() {
             const bg = document.getElementById("floating-bg");
             if (!bg) return;
+            bg.innerHTML = "";
 
-            const icons = ["🌸", "✨", "🍀", "☁️", "⭐", "🌼", "🫧", "🎀", "💫", "🌿"];
-            
-            // 刻意避開正中央（主卡片位置），將圖案分布在左右兩側與四個角落
-            const positions = [
-                { left: "5%",  top: "12%", size: "26px", dur: "7s",  delay: "0s" },
-                { left: "14%", top: "30%", size: "22px", dur: "9s",  delay: "-2s" },
-                { left: "6%",  top: "52%", size: "28px", dur: "8s",  delay: "-4s" },
-                { left: "16%", top: "74%", size: "24px", dur: "10s", delay: "-1s" },
-                { left: "8%",  top: "88%", size: "20px", dur: "7.5s",delay: "-3s" },
-                { left: "88%", top: "10%", size: "24px", dur: "8.5s",delay: "-1.5s" },
-                { left: "82%", top: "28%", size: "28px", dur: "9.5s",delay: "-3.5s" },
-                { left: "91%", top: "48%", size: "22px", dur: "7.2s",delay: "-0.5s" },
-                { left: "84%", top: "68%", size: "26px", dur: "10.5s",delay: "-2.5s" },
-                { left: "89%", top: "86%", size: "24px", dur: "8.2s",delay: "-4.5s" },
-                { left: "26%", top: "8%",  size: "20px", dur: "9s",  delay: "-2s" },
-                { left: "72%", top: "7%",  size: "20px", dur: "8s",  delay: "-1s" },
-                { left: "28%", top: "92%", size: "20px", dur: "8.5s",delay: "-3s" },
-                { left: "70%", top: "91%", size: "22px", dur: "9.5s",delay: "-0.8s" }
+            const stickers = [
+                { name: "笑臉太陽",  bx: "29%", by: "8%",  w: 62, h: 62, left: "5%",  top: "10%" },
+                { name: "雲朵",      bx: "42%", by: "7%",  w: 68, h: 48, left: "14%", top: "24%" },
+                { name: "流星",      bx: "56%", by: "9%",  w: 68, h: 52, left: "6%",  top: "38%" },
+                { name: "雙愛心",    bx: "68%", by: "10%", w: 50, h: 48, left: "15%", top: "54%" },
+                { name: "蝴蝶結",    bx: "91%", by: "16%", w: 56, h: 46, left: "5%",  top: "68%" },
+                { name: "小熊",      bx: "10%", by: "78%", w: 72, h: 90, left: "12%", top: "82%" },
+                { name: "兔子",      bx: "56%", by: "31%", w: 62, h: 60, left: "26%", top: "6%"  },
+                { name: "糖果",      bx: "71%", by: "29%", w: 64, h: 52, left: "72%", top: "6%"  },
+                { name: "櫻桃",      bx: "95%", by: "32%", w: 48, h: 48, left: "88%", top: "10%" },
+                { name: "雨傘",      bx: "59%", by: "61%", w: 58, h: 64, left: "81%", top: "26%" },
+                { name: "小鳥對看",  bx: "28%", by: "82%", w: 72, h: 64, left: "90%", top: "42%" },
+                { name: "小豬",      bx: "48%", by: "83%", w: 70, h: 56, left: "82%", top: "58%" },
+                { name: "鈴蘭花",    bx: "62%", by: "81%", w: 60, h: 72, left: "89%", top: "74%" },
+                { name: "小樹葉",    bx: "76%", by: "66%", w: 48, h: 52, left: "27%", top: "90%" },
+                { name: "洋梨",      bx: "78%", by: "83%", w: 60, h: 60, left: "70%", top: "89%" }
             ];
 
-            positions.forEach((pos, idx) => {
-                const el = document.createElement("span");
+            const sheetW = 680;
+            const sheetH = 510;
+
+            stickers.forEach((s) => {
+                const el = document.createElement("div");
                 el.className = "floating-item";
-                el.textContent = icons[idx % icons.length];
-                el.style.left = pos.left;
-                el.style.top = pos.top;
-                el.style.fontSize = pos.size;
-                el.style.animationDuration = pos.dur;
-                el.style.animationDelay = pos.delay;
+                el.title = s.name;
+                el.style.width = `${s.w}px`;
+                el.style.height = `${s.h}px`;
+                el.style.left = s.left;
+                el.style.top = s.top;
+                el.style.backgroundSize = `${sheetW}px ${sheetH}px`;
+                el.style.backgroundPosition = `${s.bx} ${s.by}`;
                 bg.appendChild(el);
             });
         }
